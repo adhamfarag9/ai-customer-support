@@ -21,6 +21,10 @@ def test_health(client):
     assert data["chunks"] > 5
 
 
+def test_health_probe_alias(client):
+    assert client.get("/health").json()["status"] == "ok"
+
+
 def test_chat_endpoint_returns_citations(client):
     data = client.post("/api/chat", json={"message": "How long can I return an item?"}).json()
     assert data["action"] == "answer"

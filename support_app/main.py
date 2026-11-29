@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 
 from . import config
@@ -40,6 +41,26 @@ def health() -> dict:
     }
 
 
+@app.get("/health", include_in_schema=False, tags=["system"])
+def health_probe() -> dict:
+    """Alias used by uptime monitors and local preview health checks."""
+    return health()
+
+
+_FAVICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+    '<rect width="64" height="64" rx="16" fill="#2563eb"/>'
+    '<text x="50%" y="55%" text-anchor="middle" font-family="Arial" '
+    'font-size="34" font-weight="700" fill="white">N</text>'
+    "</svg>"
+)
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon() -> Response:
+    return Response(content=_FAVICON_SVG, media_type="image/svg+xml")
+
+
 @app.post("/api/chat", response_model=ChatResponse, tags=["chat"])
 async def chat(request: ChatRequest) -> ChatResponse:
     return ChatResponse(**await engine.handle(request.message, request.session_id))
@@ -50,7 +71,7 @@ def feedback(request: FeedbackRequest) -> FeedbackResponse:
     ok = store.add_feedback(request.message_id, request.rating, request.comment)
     if not ok:
         raise HTTPException(status_code=404, detail="message_id not found")
-    return FeedbackResponse(ok=True, message="شكراً لتقييمك")
+    return FeedbackResponse(ok=True, message="Thanks for your rating")
 
 
 @app.get("/api/metrics", tags=["analytics"])
