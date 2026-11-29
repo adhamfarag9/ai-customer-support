@@ -1,0 +1,148 @@
+{
+  "cases": 14,
+  "top1_source_accuracy": 100.0,
+  "action_accuracy": 100.0,
+  "mode": "offline (no API key)",
+  "rows": [
+    {
+      "query": "كم مدة الإرجاع واسترداد المبلغ؟",
+      "expected_doc": "returns-and-refunds",
+      "top_doc": "returns-and-refunds",
+      "expected_action": "answer",
+      "action": "answer",
+      "confidence": 0.701,
+      "doc_hit": true,
+      "action_hit": true
+    },
+    {
+      "query": "أريد إرجاع منتج تالف، إيه الخطوات؟",
+      "expected_doc": "returns-and-refunds",
+      "top_doc": "returns-and-refunds",
+      "expected_action": "answer",
+      "action": "answer",
+      "confidence": 0.539,
+      "doc_hit": true,
+      "action_hit": true
+    },
+    {
+      "query": "متى بيوصل الطلب وازاي أتتبعه؟",
+      "expected_doc": "shipping-and-delivery",
+      "top_doc": "shipping-and-delivery",
+      "expected_action": "answer",
+      "action": "answer",
+      "confidence": 0.441,
+      "doc_hit": true,
+      "action_hit": true
+    },
+    {
+      "query": "الشحن مجاني من أي مبلغ؟",
+      "expected_doc": "shipping-and-delivery",
+      "top_doc": "shipping-and-delivery",
+      "expected_action": "answer",
+      "action": "answer",
+      "confidence": 0.686,
+      "doc_hit": true,
+      "action_hit": true
+    },
+    {
+      "query": "باقة المحترف بكم شهرياً؟",
+      "expected_doc": "pricing-and-plans",
+      "top_doc": "pricing-and-plans",
+      "expected_action": "answer",
+      "action": "answer",
+      "confidence": 0.681,
+      "doc_hit": true,
+      "action_hit": true
+    },
+    {
+      "query": "كيف ألغي اشتراكي؟",
+      "expected_doc": "pricing-and-plans",
+      "top_doc": "pricing-and-plans",
+      "expected_action": "answer",
+      "action": "answer",
+      "confidence": 0.522,
+      "doc_hit": true,
+      "action_hit": true
+    },
+    {
+      "query": "نسيت كلمة المرور، أعمل إيه؟",
+      "expected_doc": "account-and-security",
+      "top_doc": "account-and-security",
+      "expected_action": "answer",
+      "action": "answer",
+      "confidence": 0.632,
+      "doc_hit": true,
+      "action_hit": true
+    },
+    {
+      "query": "كيف أفعّل المصادقة الثنائية؟",
+      "expected_doc": "account-and-security",
+      "top_doc": "account-and-security",
+      "expected_action": "answer",
+      "action": "answer",
+      "confidence": 0.802,
+      "doc_hit": true,
+      "action_hit": true
+    },
+    {
+      "query": "الكوبون لا يعمل معي",
+      "expected_doc": "troubleshooting",
+      "top_doc": "troubleshooting",
+      "expected_action": "answer",
+      "action": "answer",
+      "confidence": 0.569,
+      "doc_hit": true,
+      "action_hit": true
+    },
+    {
+      "query": "الدفع لا يكتمل، ماذا أفعل؟",
+      "expected_doc": "troubleshooting",
+      "top_doc": "troubleshooting",
+      "expected_action": "answer",
+      "action": "answer",
+      "confidence": 0.644,
+      "doc_hit": true,
+      "action_hit": true
+    },
+    {
+      "query": "ما هي عاصمة فرنسا؟",
+      "expected_doc": null,
+      "top_doc": null,
+      "expected_action": "escalate",
+      "action": "escalate",
+      "confidence": 0.0,
+      "doc_hit": true,
+      "action_hit": true
+    },
+    {
+      "query": "هل تبيعون قطع غيار للطائرات؟",
+      "expected_doc": null,
+      "top_doc": null,
+      "expected_action": "escalate",
+      "action": "escalate",
+      "confidence": 0.0,
+      "doc_hit": true,
+      "action_hit": true
+    },
+    {
+      "query": "how long does refund take?",
+      "expected_doc": "returns-and-refunds",
+      "top_doc": "returns-and-refunds",
+      "expected_action": "answer",
+      "action": "answer",
+      "confidence": 0.558,
+      "doc_hit": true,
+      "action_hit": true
+    },
+    {
+      "query": "كم سعر شحن الطلب إلى مصر؟",
+      "expected_doc": "shipping-and-delivery",
+      "top_doc": "shipping-and-delivery",
+      "expected_action": "answer",
+      "action": "answer",
+      "confidence": 0.735,
+      "doc_hit": true,
+      "action_hit": true
+    }
+  ]
+}
