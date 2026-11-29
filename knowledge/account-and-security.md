@@ -1,20 +1,20 @@
 ---
-title: الحساب والأمان وكلمة المرور
-keywords: باسورد, كلمة مرور, دخول, login, password, حساب, account, امان, مصادقة, حذف الحساب, خصوصية
+title: Account and Security
+keywords: password, login, 2FA, account, security, privacy, delete account, reset, باسورد, دخول, حساب
 ---
-# الحساب والأمان وكلمة المرور
+# Account and Security
 
-## إعادة تعيين كلمة المرور
-في شاشة الدخول اضغط «نسيت كلمة المرور» وأدخل بريدك الإلكتروني. يصلك رابط إعادة تعيين صالح لمدة 30 دقيقة فقط. اختر كلمة مرور لا تقل عن 8 أحرف تحتوي على حرف كبير ورقم. إذا لم يصل الرابط، تحقق من مجلد البريد غير الهام وأعد الطلب مرة واحدة فقط.
+## Reset your password
+On the sign-in screen click "Forgot password" and enter your email. You will receive a reset link valid for 30 minutes. Choose a password of at least 8 characters with one uppercase letter and one number. If the email does not arrive, check your spam folder and request it once more.
 
-## تفعيل المصادقة الثنائية
-من «إعدادات الحساب» ← «الأمان» فعّل المصادقة الثنائية واربط تطبيق المصادقة برمز QR. تُطلب كلمة تحقق من 6 أرقام عند كل دخول من جهاز جديد. يحتفظ الحساب ب 5 رموز احتياطية للاستخدام في حال فقدان الهاتف، ويجب حفظها في مكان آمن.
+## Enable two-factor authentication
+In "Account Settings" → "Security", enable two-factor authentication and link your authenticator app with the QR code. A 6-digit code is requested on every sign-in from a new device. Five backup codes are provided for the case of a lost phone; store them somewhere safe.
 
-## تغيير البريد الإلكتروني
-يمكن تغيير البريد المسجل من «إعدادات الحساب» ← «البيانات الشخصية». يُرسل رابط تأكيد إلى البريد الجديد والقديم، ولا يُفعّل التغيير قبل تأكيد كليهما. لو لم تعد تملك البريد القديم، يلزم تحقق من الهوية عبر الدعم.
+## Change your email address
+Update the registered email in "Account Settings" → "Personal details". A confirmation link is sent to both the new and the old address, and the change is not applied until both are confirmed. If you no longer control the old address, identity verification through support is required.
 
-## حذف الحساب
-لطلب حذف الحساب أرسل طلباً من «إعدادات الحساب» ← «الخصوصية» أو عبر support@nova-store.example. يُنفّذ الحذف خلال 30 يوماً، وتُحذف البيانات الشخصية نهائياً عدا ما يلزم حفظه نظامياً مثل فواتير المبيعات. لا يمكن التراجع عن الحذف بعد تنفيذه.
+## Delete your account
+Send a request from "Account Settings" → "Privacy" or email support@novastore.example. Deletion is completed within 30 days and personal data is permanently removed, except records we must keep by law such as sales invoices. The deletion cannot be undone once completed.
 
-## حماية البيانات والخصوصية
-لا نشارك بيانات العملاء مع أطراف ثالثة لأغراض تسويقية. تُخزن كلمات المرور مشفرة ولا يمكن للفنيين الاطلاع عليها. يمكن طلب نسخة من البيانات الشخصية في أي وقت عبر البريد الإلكتروني للدعم، وتُرسل خلال 7 أيام عمل.
+## Data protection and privacy
+We do not share customer data with third parties for marketing. Passwords are stored hashed and support staff cannot read them. You can request a copy of your personal data at any time through support; it is delivered within 7 business days.

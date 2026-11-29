@@ -1,23 +1,23 @@
 ---
-title: سياسة الإرجاع والاسترداد
-keywords: ارجاع, مرتجع, استرداد, استرجاع, return, refund, مدة الإرجاع, ارجاع المنتج
+title: Returns and Refunds Policy
+keywords: return, refund, exchange, return window, send back, refund status, ارجاع, مرتجع, استرداد
 ---
-# سياسة الإرجاع والاسترداد
+# Returns and Refunds Policy
 
-## مدة الإرجاع
-يمكن إرجاع أي منتج بحالته الأصلية وغير مستخدم خلال 14 يوماً من تاريخ الاستلام. يُحتسب اليوم الأول من تاريخ توقيع المستلم على shipment. بعد انتهاء هذه المدة لا يمكن بدء طلب إرجاع من حساب العميل، ويمكن مراجعة حالات الاستثناء عبر فريق المرتجعات.
+## Return window
+Any unused item in its original condition can be returned within 14 days of delivery. The clock starts on the day the carrier marks the package as delivered. After that window, a return cannot be started from the customer account, but exceptions can be reviewed by the returns team.
 
-## كيف أبدأ طلب الإرجاع؟
-افتح «طلباتي» من حسابك، اختر الطلب المطلوب واضغط «طلب إرجاع». حدد السبب وأرفق صورة للمنتج إن لزم، ثم أرسل الطلب. سيصلك رقم طلب الإرجاع برسالة تأكيد خلال ساعة واحدة في المتوسط. بعد الموافقة يصلك ملصق شحن جاهز للطباعة أو رمز إيداع في أقرب فرع.
+## How to start a return
+Open "My Orders" in your account, select the order and click "Request return". Choose a reason, attach a photo if the item is damaged, and submit. You will receive a return reference by email within one hour on average. After approval you get a prepaid shipping label or a drop-off code for the nearest collection point.
 
-## رسوم الإرجاع وتكلفة الشحن
-الإرجاع مجاني بالكامل إذا كان السبب خطأً من نوفا ستور مثل وصول منتج تالف أو خاطئ أو ناقص. لو كان الإرجاع لسبب اختياري مثل تغيير الرأي، يتحمل العميل تكلفة الشحن فقط، وتُطرح من مبلغ الاسترداد. لا توجد رسوم إدارية إضافية على طلبات الإرجاع.
+## Return shipping costs
+Returns are completely free when the fault is ours: damaged, wrong, or incomplete items. If you change your mind, only the return shipping cost is deducted from the refund. There are no extra administration fees on return requests.
 
-## متى يصل المبلغ المسترد؟
-يُعاد المبلغ إلى وسيلة الدفع الأصلية خلال 5 إلى 10 أيام عمل بعد استلام المنتج المرتجع وفحصه. في حال الدفع عند الاستلام يُحوّل المبلغ إلى حساب بنكي يحدده العميل خلال 3 أيام عمل. يمكنك متابعة حالة الاسترداد من صفحة «طلباتي» تحت بند «المرتجعات».
+## When will I receive my refund?
+The refund goes back to the original payment method within 5 to 10 business days after we receive and inspect the returned item. For cash-on-delivery orders, the amount is transferred to a bank account provided by the customer within 3 business days. You can follow the status in "My Orders" under "Returns".
 
-## منتجات لا تشملها سياسة الإرجاع
-لا يمكن إرجاع المنتجات المخصصة حسب الطلب، أو المنتجات الرقمية التي تم تفعيلها، أو المواد الغذائية بعد فتح العبوة، أو أي منتج يظهر عليه استخدام أو تلف من جانب العميل. يُذكر الاستثناء بوضوح في صفحة المنتج قبل الشراء.
+## Items excluded from returns
+Custom-made products, activated digital goods, opened food items, and anything showing signs of customer-use damage cannot be returned. Exclusions are stated clearly on the product page before purchase.
 
-## استبدال المنتج بدل الاسترداد
-إذا فضّل العميل استبدال المنتج بدل استرداد المبلغ، يمكن اختيار «استبدال» عند إنشاء طلب الإرجاع. يُشحن البديل مجاناً خلال يومين عمل من تاريخ الموافقة، ويُعاد المبلغ تلقائياً إذا كان البديل غير متوفر.
+## Exchange instead of refund
+Choose "Exchange" when creating the return request if you prefer a replacement. The replacement ships free within 2 business days of approval. If the replacement is out of stock, the refund is issued automatically.

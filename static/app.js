@@ -38,13 +38,13 @@ async function loadHealth() {
     const data = await response.json();
     $("status-dot").classList.add("on");
     $("mode-label").textContent = data.llm_mode === "enabled"
-      ? "متصل بنموذج الذكاء الاصطناعي"
-      : "وضع العرض: إجابات مستخرجة من المستندات";
-    $("health-pill").textContent = `${data.documents} مستندات · ${data.chunks} مقاطع`;
+      ? "LLM connected"
+      : "Demo mode: answers extracted from documents";
+    $("health-pill").textContent = `${data.documents} documents · ${data.chunks} chunks`;
     $("health-pill").classList.add("live");
   } catch {
-    $("mode-label").textContent = "الخادم غير متصل";
-    $("health-pill").textContent = "غير متصل";
+    $("mode-label").textContent = "Server offline";
+    $("health-pill").textContent = "Offline";
   }
 }
 
@@ -58,11 +58,11 @@ function appendUser(text) {
 
 function feedbackRow(messageId) {
   const wrap = el("div", "feedback");
-  wrap.append(el("span", null, "هل كانت الإجابة مفيدة؟"));
+  wrap.append(el("span", null, "Was this answer helpful?"));
 
   const buttons = [
-    { rating: 5, label: "👍 نعم" },
-    { rating: 2, label: "👎 لا" },
+    { rating: 5, label: "👍 Yes" },
+    { rating: 2, label: "👎 No" },
   ];
 
   buttons.forEach(({ rating, label }) => {
@@ -76,10 +76,10 @@ function feedbackRow(messageId) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ message_id: messageId, rating }),
         });
-        wrap.replaceChildren(el("span", null, "شكراً لتقييمك ✓"));
+        wrap.replaceChildren(el("span", null, "Thanks for your feedback ✓"));
       } catch {
         wrap.querySelectorAll("button").forEach((b) => { b.disabled = false; });
-        toast("تعذّر حفظ التقييم");
+        toast("Could not save your rating");
       }
     });
     wrap.append(button);
@@ -97,18 +97,18 @@ function appendAssistant(data) {
   const answered = data.action === "answer";
   meta.append(
     el("span", `badge ${answered ? "ok" : "warn"}`,
-      answered ? "إجابة مباشرة" : "تحويل لموظف"),
+      answered ? "Direct answer" : "Human handoff"),
   );
   const percent = Math.round(data.confidence * 100);
   meta.append(
-    el("span", `badge ${percent >= 60 ? "ok" : "warn"}`, `الثقة ${percent}%`),
+    el("span", `badge ${percent >= 60 ? "ok" : "warn"}`, `Confidence ${percent}%`),
   );
   meta.append(el("span", null, data.mode), el("span", null, `${data.latency_ms} ms`));
   stack.append(meta, el("div", "bubble", data.answer));
 
   if (data.sources && data.sources.length) {
     const details = el("details", "sources");
-    details.append(el("summary", null, `المصادر (${data.sources.length})`));
+    details.append(el("summary", null, `Sources (${data.sources.length})`));
     data.sources.forEach((source) => {
       const item = el("div", "source-item");
       item.append(
@@ -124,8 +124,8 @@ function appendAssistant(data) {
   if (data.ticket_id) {
     const ticket = el("div", "ticket");
     ticket.append(
-      el("strong", null, `🎫 تذكرة ${data.ticket_id}`),
-      el("div", null, `القسم المقترح: ${data.department || "الدعم العام"} — سيصلك الرد قريباً.`),
+      el("strong", null, `🎫 Ticket ${data.ticket_id}`),
+      el("div", null, `Suggested team: ${data.department || "General Support"} — we'll get back to you shortly.`),
     );
     stack.append(ticket);
   }
@@ -139,7 +139,7 @@ function appendAssistant(data) {
 function showTyping() {
   clearWelcome();
   const row = el("div", "row assistant typing");
-  row.append(el("div", "avatar", "🤖"), el("div", "bubble", "جاري البحث في المستندات"));
+  row.append(el("div", "avatar", "🤖"), el("div", "bubble", "Searching the knowledge base"));
   $("messages").append(row);
   scrollBottom();
   return row;
@@ -166,7 +166,7 @@ async function sendMessage(text) {
   } catch {
     typing.remove();
     appendAssistant({
-      answer: "تعذّر الاتصال بالخادم. تأكد من تشغيل التطبيق ثم حاول مجدداً.",
+      answer: "Couldn't reach the server. Make sure the app is running and try again.",
       sources: [], action: "escalate", confidence: 0,
       mode: "error", latency_ms: 0, message_id: "offline-" + Date.now(),
     });
@@ -188,21 +188,21 @@ async function loadMetrics() {
     const data = await (await fetch("/api/metrics")).json();
     const grid = $("stat-grid");
     grid.replaceChildren(
-      statCard("إجمالي المحادثات", data.total_conversations, "منذ بدء البيانات", true),
-      statCard("نسبة الحل المباشر", `${data.resolution_rate}%`, `${data.answered} إجابة`),
-      statCard("التحويل لموظف", `${data.escalation_rate}%`, `${data.escalated} تذكرة`),
-      statCard("رضا العملاء", `${data.csat}%`, `متوسط ${data.avg_rating}/5 · ${data.feedback_count} تقييم`),
-      statCard("متوسط الثقة", data.avg_confidence, "من 1.00"),
-      statCard("متوسط الاستجابة", `${data.avg_latency_ms} ms`, "شامل الاسترجاع والتوليد"),
+      statCard("Total conversations", data.total_conversations, "Since tracking started", true),
+      statCard("Resolution rate", `${data.resolution_rate}%`, `${data.answered} direct answers`),
+      statCard("Human handoffs", `${data.escalation_rate}%`, `${data.escalated} tickets`),
+      statCard("Customer satisfaction", `${data.csat}%`, `Avg ${data.avg_rating}/5 · ${data.feedback_count} ratings`),
+      statCard("Avg. confidence", data.avg_confidence, "Out of 1.00"),
+      statCard("Avg. response", `${data.avg_latency_ms} ms`, "Retrieval + generation"),
     );
 
     const chart = $("bar-chart");
     chart.replaceChildren();
     [
-      ["إجابة مباشرة", data.resolution_rate, "green"],
-      ["تحويل لموظف", data.escalation_rate, "amber"],
-      ["رضا العملاء", data.csat, ""],
-      ["متوسط الثقة", Math.round(data.avg_confidence * 100), ""],
+      ["Direct answers", data.resolution_rate, "green"],
+      ["Human handoffs", data.escalation_rate, "amber"],
+      ["Customer satisfaction", data.csat, ""],
+      ["Avg. confidence", Math.round(data.avg_confidence * 100), ""],
     ].forEach(([label, value, color]) => {
       const row = el("div", "bar-row");
       const track = el("div", "bar-track");
@@ -215,21 +215,22 @@ async function loadMetrics() {
 
     const table = el("table");
     const head = el("tr");
-    ["السؤال", "الإجراء", "الثقة", "الوقت"].forEach((h) => head.append(el("th", null, h)));
+    ["Question", "Action", "Confidence", "Time"].forEach((h) => head.append(el("th", null, h)));
     const thead = el("thead");
     thead.append(head);
     table.append(thead);
     const body = el("tbody");
     if (!data.recent.length) {
-      const empty = el("div", "empty", "لا توجد محادثات بعد — ابدأ من تبويب المحادثة.");
-      $("recent-table").replaceChildren(empty);
+      $("recent-table").replaceChildren(
+        el("div", "empty", "No conversations yet — start in the Chat tab."),
+      );
       return;
     }
     data.recent.forEach((m) => {
       const tr = el("tr");
       tr.append(
         el("td", "msg", m.message),
-        el("td", null, m.action === "answer" ? "إجابة" : "تحويل"),
+        el("td", null, m.action === "answer" ? "Answered" : "Handoff"),
         el("td", null, m.confidence),
         el("td", null, `${m.latency_ms} ms`),
       );
@@ -238,7 +239,7 @@ async function loadMetrics() {
     table.append(body);
     $("recent-table").replaceChildren(table);
   } catch {
-    toast("تعذّر تحميل القياسات");
+    toast("Could not load analytics");
   }
 }
 
@@ -252,12 +253,12 @@ async function loadKnowledge() {
       card.append(
         el("h3", null, `📘 ${doc.title}`),
         el("div", "kw", doc.keywords.split(",").slice(0, 6).join(" · ")),
-        el("div", "count", `${doc.chunks} مقاطع قابلة للاسترجاع`),
+        el("div", "count", `${doc.chunks} retrievable chunks`),
       );
       grid.append(card);
     });
   } catch {
-    toast("تعذّر تحميل قاعدة المعرفة");
+    toast("Could not load the knowledge base");
   }
 }
 
@@ -273,12 +274,12 @@ document.querySelectorAll(".tab").forEach((tab) => {
 });
 
 const examples = [
-  "كم مدة الإرجاع واسترداد المبلغ؟",
-  "متى يوصل الطلب وكيف أتتبعه؟",
-  "كيف أغيّر كلمة المرور؟",
-  "باقة المحترف بكم شهرياً؟",
-  "الكوبون ما بيشتغل، اعمل إيه؟",
-  "ما هي سياسة الخصوصية؟",
+  "How long do returns take?",
+  "When will my order arrive?",
+  "How do I reset my password?",
+  "How much is the Pro plan?",
+  "My coupon isn't working",
+  "What is your privacy policy?",
 ];
 examples.forEach((question) => {
   const chip = el("button", "chip", question);
@@ -311,11 +312,11 @@ $("refresh-metrics").addEventListener("click", loadMetrics);
 $("reload-knowledge").addEventListener("click", async () => {
   try {
     const data = await (await fetch("/api/knowledge/reload", { method: "POST" })).json();
-    toast(`تمت الفهرسة: ${data.chunks} مقطع`);
+    toast(`Indexed: ${data.chunks} chunks`);
     loadKnowledge();
     loadHealth();
   } catch {
-    toast("تعذّت إعادة الفهرسة");
+    toast("Re-indexing failed");
   }
 });
 

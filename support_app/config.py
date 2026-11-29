@@ -28,5 +28,5 @@ LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "20"))
 TOP_K = int(os.getenv("TOP_K", "3"))
 CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.42"))
 
-BRAND_NAME = os.getenv("BRAND_NAME", "نوفا ستور")
-SUPPORT_EMAIL = os.getenv("SUPPORT_EMAIL", "support@nova-store.example")
+BRAND_NAME = os.getenv("BRAND_NAME", "Nova Store")
+SUPPORT_EMAIL = os.getenv("SUPPORT_EMAIL", "support@novastore.example")

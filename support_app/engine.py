@@ -14,10 +14,22 @@ from .metrics import MetricsStore
 from .retrieval import SYNONYMS, BM25Index, SearchResult, expand_query, normalize
 
 DEPARTMENTS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("الشحن والتوصيل", ("شحن", "توصيل", "طلب", "اوردر", "وصول", "تتبع", "ship", "delivery")),
-    ("المرتجعات والاسترداد", ("ارجاع", "مرتجع", "استرجاع", "استرداد", "refund", "return")),
-    ("الفوترة والاشتراكات", ("سعر", "فاتورة", "دفع", "اشتراك", "باقه", "خصم", "كوبون", "billing")),
-    ("الأمان والحسابات", ("باسورد", "دخول", "حساب", "امان", "password", "login", "حذف")),
+    (
+        "Shipping & Delivery",
+        ("shipping", "delivery", "order", "arrive", "arrival", "track", "tracking", "ship", "package", "parcel", "late", "delay", "شحن", "توصيل"),
+    ),
+    (
+        "Returns & Refunds",
+        ("return", "refund", "exchange", "send", "back", "refunded", "ارجاع", "استرداد"),
+    ),
+    (
+        "Billing & Subscriptions",
+        ("price", "pricing", "invoice", "payment", "subscription", "plan", "coupon", "charge", "سعر", "دفع"),
+    ),
+    (
+        "Account & Security",
+        ("password", "login", "account", "security", "privacy", "delete", "باسورد", "دخول"),
+    ),
 )
 
 
@@ -26,7 +38,7 @@ def department_for(message: str) -> str:
     for department, keywords in DEPARTMENTS:
         if tokens & set(keywords):
             return department
-    return "الدعم العام"
+    return "General Support"
 
 
 def _sources(results: list[SearchResult]) -> list[dict[str, str]]:
@@ -45,20 +57,34 @@ def _extractive_answer(message: str, results: list[SearchResult]) -> str:
     """Deterministic grounded answer for the no-API-key demo mode."""
     _, weighted = expand_query(message)
     weights = dict(weighted)
-    wants_number = any(word in message for word in ("كم", "متى", "بكم", "سعر", "مدة"))
+    lowered = message.lower()
+    wants_number = any(
+        word in lowered
+        for word in ("how much", "how long", "when", "price", "cost", "per month", "how many")
+    )
 
     best_chunk = None
     best_score = -1.0
     best_sentences: list[tuple[float, str]] = []
 
+    # Stay inside the article that won retrieval; otherwise a numeric sentence
+    # from an unrelated document can outrank the correct one.
+    top_doc = results[0].chunk.doc if results else None
+
     for result in results[:5]:
+        if result.chunk.doc != top_doc:
+            continue
+        section_bonus = 2.5 * sum(
+            weights.get(term, 0.0) for term in normalize(result.chunk.section)
+        )
         sentences: list[tuple[float, str]] = []
         for sentence in re.split(r"(?<=[.!؟?])\s+", result.chunk.text):
             sentence = sentence.strip()
             if len(sentence) < 18:
                 continue
-            score = sum(weights.get(term, 0.0) for term in normalize(sentence))
-            if wants_number and re.search(r"\d", sentence):
+            term_score = sum(weights.get(term, 0.0) for term in normalize(sentence))
+            score = term_score + section_bonus
+            if wants_number and term_score > 0 and re.search(r"\d", sentence):
                 score += 2.5
             sentences.append((score, sentence))
         total = max((score for score, _ in sentences), default=0.0)
@@ -67,7 +93,7 @@ def _extractive_answer(message: str, results: list[SearchResult]) -> str:
             best_sentences = sentences
 
     if not best_chunk:
-        return "لا أملك معلومات كافية لتأكيد ذلك وسأحوّل طلبك إلى فريق مختص."
+        return "I don't have enough information to confirm that. I'm routing your request to a specialist."
 
     best_sentences.sort(key=lambda item: item[0], reverse=True)
     picked: list[str] = []
@@ -101,9 +127,7 @@ class SupportEngine:
         second_score = results[1].score if len(results) > 1 else 0.0
         score_signal = top_score / (top_score + 3.0)
         margin_signal = (top_score - second_score) / top_score if top_score > 0 else 0.0
-        confidence = (
-            0.45 * score_signal + 0.35 * coverage + 0.20 * margin_signal
-        )
+        confidence = 0.45 * score_signal + 0.35 * coverage + 0.20 * margin_signal
 
         sources = _sources(results[: config.TOP_K])
         department = department_for(message)
@@ -123,9 +147,9 @@ class SupportEngine:
             action = "escalate"
             ticket_id = self.store.create_ticket(message, department, confidence, sources)
             answer = (
-                f"لم أجد إجابة موثوقة داخل قاعدة معرفة {config.BRAND_NAME} لهذا السؤال. "
-                f"حوّلت طلبك إلى فريق {department}، وسيصلك الرد على "
-                f"{config.SUPPORT_EMAIL}. رقم التذكرة: {ticket_id}."
+                f"I couldn't find a reliable answer in {config.BRAND_NAME}'s knowledge base "
+                f"for that. I've routed your request to the {department} team and you'll "
+                f"hear back at {config.SUPPORT_EMAIL}. Ticket reference: {ticket_id}."
             )
             mode = "routing"
 

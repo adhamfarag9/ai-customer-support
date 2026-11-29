@@ -22,7 +22,7 @@ def test_health(client):
 
 
 def test_chat_endpoint_returns_citations(client):
-    data = client.post("/api/chat", json={"message": "كم مدة الإرجاع؟"}).json()
+    data = client.post("/api/chat", json={"message": "How long can I return an item?"}).json()
     assert data["action"] == "answer"
     assert data["sources"][0]["title"]
     assert data["message_id"]
@@ -30,7 +30,7 @@ def test_chat_endpoint_returns_citations(client):
 
 
 def test_feedback_and_metrics(client):
-    chat = client.post("/api/chat", json={"message": "كيف أفعّل المصادقة الثنائية؟"}).json()
+    chat = client.post("/api/chat", json={"message": "How do I enable two-factor authentication?"}).json()
     response = client.post(
         "/api/feedback", json={"message_id": chat["message_id"], "rating": 5}
     )
@@ -45,7 +45,7 @@ def test_feedback_and_metrics(client):
 
 
 def test_escalation_creates_ticket(client):
-    chat = client.post("/api/chat", json={"message": "ما هي عاصمة فرنسا؟"}).json()
+    chat = client.post("/api/chat", json={"message": "What is the capital of France?"}).json()
     assert chat["action"] == "escalate"
     assert chat["ticket_id"]
     tickets = client.get("/api/tickets").json()

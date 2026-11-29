@@ -1,23 +1,23 @@
 ---
-title: الشحن والتوصيل وتتبع الطلب
-keywords: شحن, توصيل, delivery, shipping, تتبع الطلب, وصول الطلب, عنوان, تأخير, اوردر
+title: Shipping and Delivery
+keywords: shipping, delivery, tracking, order, address, delay, international shipping, شحن, توصيل, تتبع
 ---
-# الشحن والتوصيل وتتبع الطلب
+# Shipping and Delivery
 
-## الشحن المجاني والرسوم
-الشحن مجاني للطلبات التي تزيد قيمتها عن 200 ر.س داخل المملكة. الطلبات الأقل من 200 ر.س تخضع لرسوم شحن ثابتة قدرها 20 ر.س تظهر قبل إتمام الدفع. الشحن إلى الدول المجاورة يُحسب حسب الوزن ويظهر في صفحة الدفع.
+## Free shipping and rates
+Shipping is free on orders over $50. Orders below $50 have a flat $5 shipping fee shown at checkout. International shipping is calculated by weight and displayed before payment.
 
-## مدة التوصيل
-داخل المدن الرئيسية يصل الطلب خلال يومي عمل إلى 3 أيام عمل. في المناطق الأخرى تستغرق المدة من 3 إلى 5 أيام عمل. الطلبات المسجلة بعد الساعة 4 عصراً تُحصى من يوم العمل التالي. تُرسل رسالة تأكيد عند خروج الطلب من المستودع تتضمن رقم التتبع.
+## Delivery times
+Metro areas receive orders in 2 to 3 business days. Other regions take 3 to 5 business days. Orders placed after 4 PM are counted from the next business day. A confirmation email with a tracking number is sent when the parcel leaves the warehouse.
 
-## تتبع الطلب
-كل طلب له رقم تتبع يظهر في «طلباتي» وفي رسالة التأكيد الإلكترونية. انسخ الرقم في حقل التتبع بموقع شركة الشحن لمعرفة موقع الشحنة لحظة بلحظة. لو لم يظهر الرقم بعد 24 ساعة من تأكيد الدفع، تواصل مع الدعم للتحقق من حالة الطلب.
+## Track your order
+Every order has a tracking number in "My Orders" and in the confirmation email. Copy it into the carrier's tracking page for live updates. If the number is not visible 24 hours after payment confirmation, contact support so we can check the order status.
 
-## تأخير الشحن أو عدم الوصول
-إذا تجاوزت مدة التوصيل المتوقعة بيومين عمل، تحقق من رقم التتبع أولاً ثم أبلغ الدعم برقم الطلب. يفتح فريق الشحن بلاغاً لدى الناقل ويرد على العميل خلال 24 ساعة. في حال فقدان الشحنة تُرسل شحنة بديلة مجاناً أو يُعاد المبلغ كاملاً حسب اختيار العميل.
+## Delayed or missing deliveries
+If the expected delivery date has passed by more than two business days, check the tracking number first, then contact support with your order number. The shipping team opens a claim with the carrier and replies within 24 hours. If the parcel is lost, we send a replacement for free or refund the full amount, whichever you prefer.
 
-## تغيير عنوان التوصيل
-يمكن تغيير العنوان قبل خروج الطلب من المستودع من خلال «طلباتي» ثم «تعديل عنوان التوصيل». بعد إصدار رقم التتبع لا يمكن تعديل العنوان، ويمكن للعميل التواصل مع شركة الشحن مباشرة لطلب إعادة التوجيه. العنوان الخاطئ الذي أدخله العميل مسؤوليته، والشحن الإضافي يتحمله العميل.
+## Change your delivery address
+You can edit the address in "My Orders" → "Edit delivery address" until the parcel leaves the warehouse. After a tracking number is issued, ask the carrier directly for redirection. An address entered incorrectly by the customer is the customer's responsibility and any extra shipping cost applies.
 
-## الطلبات الدولية والجمارك
-الشحن الدولي متاح إلى الدول الخليجية ومصر. قد تفرض الجمارك رسوماً إضافية لا تشملها قيمة الطلب، وتُدفع من قبل المستلم عند الوصول. المدة المتوقعة للشحن الدولي من 5 إلى 10 أيام عمل.
+## International orders and customs
+We ship to the Gulf region and Egypt. Customs duties may apply and are paid by the recipient on arrival. International delivery takes 5 to 10 business days.

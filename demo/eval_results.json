@@ -5,107 +5,107 @@
   "mode": "offline (no API key)",
   "rows": [
     {
-      "query": "كم مدة الإرجاع واسترداد المبلغ؟",
+      "query": "How long do returns take?",
       "expected_doc": "returns-and-refunds",
       "top_doc": "returns-and-refunds",
       "expected_action": "answer",
       "action": "answer",
-      "confidence": 0.701,
+      "confidence": 0.702,
       "doc_hit": true,
       "action_hit": true
     },
     {
-      "query": "أريد إرجاع منتج تالف، إيه الخطوات؟",
+      "query": "I received a damaged item, how do I send it back?",
       "expected_doc": "returns-and-refunds",
       "top_doc": "returns-and-refunds",
       "expected_action": "answer",
       "action": "answer",
-      "confidence": 0.539,
+      "confidence": 0.65,
       "doc_hit": true,
       "action_hit": true
     },
     {
-      "query": "متى بيوصل الطلب وازاي أتتبعه؟",
+      "query": "When will my order arrive and how can I track it?",
       "expected_doc": "shipping-and-delivery",
       "top_doc": "shipping-and-delivery",
       "expected_action": "answer",
       "action": "answer",
-      "confidence": 0.441,
+      "confidence": 0.699,
       "doc_hit": true,
       "action_hit": true
     },
     {
-      "query": "الشحن مجاني من أي مبلغ؟",
+      "query": "Is shipping free and what is the threshold?",
       "expected_doc": "shipping-and-delivery",
       "top_doc": "shipping-and-delivery",
       "expected_action": "answer",
       "action": "answer",
-      "confidence": 0.686,
+      "confidence": 0.519,
       "doc_hit": true,
       "action_hit": true
     },
     {
-      "query": "باقة المحترف بكم شهرياً؟",
+      "query": "How much does the Pro plan cost per month?",
       "expected_doc": "pricing-and-plans",
       "top_doc": "pricing-and-plans",
       "expected_action": "answer",
       "action": "answer",
-      "confidence": 0.681,
+      "confidence": 0.772,
       "doc_hit": true,
       "action_hit": true
     },
     {
-      "query": "كيف ألغي اشتراكي؟",
+      "query": "How do I cancel my subscription?",
       "expected_doc": "pricing-and-plans",
       "top_doc": "pricing-and-plans",
       "expected_action": "answer",
       "action": "answer",
-      "confidence": 0.522,
+      "confidence": 0.74,
       "doc_hit": true,
       "action_hit": true
     },
     {
-      "query": "نسيت كلمة المرور، أعمل إيه؟",
+      "query": "I forgot my password, what should I do?",
       "expected_doc": "account-and-security",
       "top_doc": "account-and-security",
       "expected_action": "answer",
       "action": "answer",
-      "confidence": 0.632,
+      "confidence": 0.756,
       "doc_hit": true,
       "action_hit": true
     },
     {
-      "query": "كيف أفعّل المصادقة الثنائية؟",
+      "query": "How do I enable two-factor authentication?",
       "expected_doc": "account-and-security",
       "top_doc": "account-and-security",
       "expected_action": "answer",
       "action": "answer",
-      "confidence": 0.802,
+      "confidence": 0.868,
       "doc_hit": true,
       "action_hit": true
     },
     {
-      "query": "الكوبون لا يعمل معي",
+      "query": "My coupon code isn't working",
       "expected_doc": "troubleshooting",
       "top_doc": "troubleshooting",
       "expected_action": "answer",
       "action": "answer",
-      "confidence": 0.569,
+      "confidence": 0.673,
       "doc_hit": true,
       "action_hit": true
     },
     {
-      "query": "الدفع لا يكتمل، ماذا أفعل؟",
+      "query": "My payment keeps failing, what can I do?",
       "expected_doc": "troubleshooting",
       "top_doc": "troubleshooting",
       "expected_action": "answer",
       "action": "answer",
-      "confidence": 0.644,
+      "confidence": 0.667,
       "doc_hit": true,
       "action_hit": true
     },
     {
-      "query": "ما هي عاصمة فرنسا؟",
+      "query": "What is the capital of France?",
       "expected_doc": null,
       "top_doc": null,
       "expected_action": "escalate",
@@ -115,7 +115,7 @@
       "action_hit": true
     },
     {
-      "query": "هل تبيعون قطع غيار للطائرات؟",
+      "query": "Do you sell aircraft spare parts?",
       "expected_doc": null,
       "top_doc": null,
       "expected_action": "escalate",
@@ -125,22 +125,22 @@
       "action_hit": true
     },
     {
-      "query": "how long does refund take?",
+      "query": "How long does a refund take?",
       "expected_doc": "returns-and-refunds",
       "top_doc": "returns-and-refunds",
       "expected_action": "answer",
       "action": "answer",
-      "confidence": 0.558,
+      "confidence": 0.615,
       "doc_hit": true,
       "action_hit": true
     },
     {
-      "query": "كم سعر شحن الطلب إلى مصر؟",
-      "expected_doc": "shipping-and-delivery",
-      "top_doc": "shipping-and-delivery",
+      "query": "What are your privacy and data policies?",
+      "expected_doc": "account-and-security",
+      "top_doc": "account-and-security",
       "expected_action": "answer",
       "action": "answer",
-      "confidence": 0.735,
+      "confidence": 0.467,
       "doc_hit": true,
       "action_hit": true
     }

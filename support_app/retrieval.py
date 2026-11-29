@@ -1,4 +1,4 @@
-"""Arabic/English aware normalization, query expansion and BM25 ranking."""
+"""Normalization, query expansion and BM25 ranking for English-first support."""
 
 from __future__ import annotations
 
@@ -12,57 +12,85 @@ from .knowledge import Chunk
 
 _ARABIC_RANGE = r"\u0600-\u06ff"
 
-# Unify Arabic letter variants so "الإرجاع" and "الارجاع" match.
+# Unify Arabic letter variants so Arabic fallback queries still match.
 _TRANSLATION = str.maketrans(
     {"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ة": "ه", "ؤ": "و", "ئ": "ي"}
 )
 
-# Stopwords are written in their normalized form (أ/إ/آ→ا, ى→ي, ة→ه).
+# Arabic entries are stored in their normalized form (أ/إ/آ→ا, ى→ي, ة→ه).
 STOPWORDS = set(
     """من في علي الي عن مع هذا هذه ذلك كان كانت هو هي انا انت كيف ما الذي التي
     ليس لا نعم متي اين لماذا كم هل ماذا تم بي لها له بعد قبل بين عند غير دون
-    the a an of to in for on is are what when how why do does did take my your
-    it this and or with about can i you we""".split()
+    a an the of to in for on at is are was were be been being what when where
+    how why who do does did doing have has had there here and or but with about
+    after before then than also just now any some my our your their its this
+    that these those i you we they it will would could should please need want
+    much many get got take can cannot much very""".split()
 )
 
-# Hand-curated synonyms keep the demo useful without an embedding model.
+# Curated synonyms make the demo work without an embedding model.
+# English is primary; Arabic entries keep backward compatibility for bilingual
+# customers and are harmless for English queries.
 SYNONYMS: dict[str, tuple[str, ...]] = {
-    "long": ("مده", "مدة"),
-    "ارجاع": ("مرتجع", "استرجاع", "استرداد", "return", "refund"),
-    "استرجاع": ("ارجاع", "استرداد", "مرتجع", "refund"),
-    "استرداد": ("ارجاع", "استرجاع", "return", "refund"),
-    "مرتجع": ("ارجاع", "استرجاع", "return"),
-    "شحن": ("توصيل", "delivery", "shipping", "ارسال"),
-    "توصيل": ("شحن", "delivery", "shipping", "يوصل", "وصول"),
-    "يوصل": ("توصيل", "شحن", "delivery", "وصول"),
-    "طلب": ("اوردر", "order", "طلبية"),
-    "سعر": ("تكلفة", "pricing", "price", "مبلغ", "رسوم"),
-    "اشتراك": ("باقه", "خطة", "plan", "subscription"),
-    "باقه": ("اشتراك", "خطة", "plan", "package"),
-    "دفع": ("payment", " pays", "فاتورة", "billing"),
-    "فاتورة": ("دفع", "billing", "payment"),
-    "باسورد": ("كلمة", "مرور", "password", "دخول"),
-    "دخول": ("login", "باسورد", "تسجيل"),
-    "حساب": ("account", "تسجيل"),
-    "تطبيق": ("app", "موقع", "برنامج"),
-    "كوبون": ("قسيمة", "خصم", "coupon", "promo"),
-    "غاء": ("cancel", "الغاء", "الفاء"),
-    "الغي": ("غاء", "الغاء", "cancel", "الفاء"),
-    "تاكيد": ("confirmed", "تأكيد", "status"),
+    "return": ("refund", "exchange", "send", "back", "ارجاع", "مرتجع"),
+    "refund": ("return", "استرداد", "استرجاع"),
+    "exchange": ("replace", "swap", "return", "استبدال"),
+    "replace": ("exchange", "swap", "استبدال"),
+    "send": ("ship", "post", "ارسال"),
+    "long": ("duration", "days", "مده", "مدة"),
+    "arrive": ("delivery", "shipping", "arrival", "وصول", "يوصل"),
+    "arrival": ("delivery", "shipping", "arrive", "وصول"),
+    "delivery": ("shipping", "ship", "arrive", "arrival", "توصيل"),
+    "shipping": ("delivery", "shipment", "ship", "شحن"),
+    "ship": ("shipping", "delivery", "shipment"),
+    "track": ("tracking", "shipment", "تتبع"),
+    "tracking": ("track", "shipment", "تتبع"),
+    "order": ("purchase", "shipment", "طلب", "اوردر"),
+    "price": ("cost", "pricing", "fee", "charge", "سعر"),
+    "pricing": ("price", "cost", "fee", "charge"),
+    "cost": ("price", "pricing", "fee", "charge"),
+    "fee": ("price", "cost", "charge"),
+    "charge": ("price", "cost", "fee", "billing"),
+    "plan": ("subscription", "pricing", "باقه", "خطة"),
+    "subscription": ("plan", "billing", "اشتراك"),
+    "billing": ("payment", "charge", "invoice", "فاتورة"),
+    "invoice": ("billing", "receipt", "فاتورة"),
+    "payment": ("billing", "charge", "card", "دفع"),
+    "failed": ("error", "issue", "problem", "declined"),
+    "fail": ("failed", "error", "issue", "problem", "declined"),
+    "error": ("issue", "problem", "failed"),
+    "applied": ("apply", "coupon", "discount"),
+    "coupon": ("promo", "voucher", "discount", "كوبون"),
+    "promo": ("coupon", "voucher", "discount"),
+    "voucher": ("coupon", "promo", "discount"),
+    "discount": ("coupon", "promo", "voucher", "خصم"),
+    "cancel": ("cancellation", "refund", "الغاء", "الغي"),
+    "cancellation": ("cancel", "refund"),
+    "password": ("login", "signin", "access", "باسورد", "مرور"),
+    "login": ("signin", "password", "access", "دخول"),
+    "signin": ("login", "password", "access"),
+    "account": ("profile", "حساب"),
+    "delete": ("remove", "close", "حذف"),
+    "privacy": ("data", "security", "خصوصية"),
+    "security": ("privacy", "account", "امان"),
+    "app": ("application", "mobile", "تطبيق"),
+    "crash": ("error", "freeze", "close"),
 }
 
 
 def normalize(text: str) -> list[str]:
-    """Lowercase, strip diacritics, unify letters, remove stopwords, unfold articles."""
+    """Lowercase, strip punctuation, unify Arabic letters, remove stopwords, unfold articles."""
     text = unicodedata.normalize("NFKD", text)
     text = "".join(char for char in text if not unicodedata.combining(char))
     text = text.translate(_TRANSLATION).lower()
-    for mark in "؟،؛:.!?()[]{}«»\"'":
+    for mark in "؟،؛:.!?()[]{}«»\"'/,":
         text = text.replace(mark, " ")
     tokens = re.findall(rf"[{_ARABIC_RANGE}a-z0-9]+", text)
 
     expanded: list[str] = []
     for token in tokens:
+        if token in STOPWORDS:
+            continue
         variants = {token}
         for prefix in ("و", "ف", "ب", "ل", "ك"):
             if len(token) > 3 and token.startswith(prefix):
@@ -70,9 +98,16 @@ def normalize(text: str) -> list[str]:
         for variant in list(variants):
             if len(variant) > 4 and variant.startswith("ال"):
                 variants.add(variant[2:])
-            # Drop possessive suffixes: اشتراكي → اشتراك، بطاقتي → بطاقة.
+            # Drop possessive suffixes: اشتراكي → اشتراك.
             if len(variant) > 5 and variant.endswith("ي"):
                 variants.add(variant[:-1])
+            # Light stemming: returns → return, days → day, returned → return.
+            if len(variant) > 3 and variant.endswith("s") and variant.isascii():
+                variants.add(variant[:-1])
+            if len(variant) > 5 and variant.endswith("ed") and variant.isascii():
+                stem = variant[:-2]
+                variants.add(stem)
+                variants.add(stem + "e")
         for variant in variants:
             if len(variant) > 1 and variant not in STOPWORDS:
                 expanded.append(variant)

@@ -1,32 +1,32 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>مساعد خدمة العملاء الذكي</title>
+  <title>AI Customer Support | Nova Store</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <div class="shell">
     <aside class="sidebar">
       <div class="brand">
-        <div class="brand-mark">ن</div>
+        <div class="brand-mark">N</div>
         <div>
-          <strong>نوفا ستور</strong>
-          <span>منظومة خدمة العملاء</span>
+          <strong>Nova Store</strong>
+          <span>Customer support system</span>
         </div>
       </div>
 
-      <nav class="tabs" aria-label="التنقل">
-        <button class="tab active" data-tab="chat"><span>💬</span> المحادثة</button>
-        <button class="tab" data-tab="metrics"><span>📊</span> لوحة القياس</button>
-        <button class="tab" data-tab="knowledge"><span>📚</span> قاعدة المعرفة</button>
+      <nav class="tabs" aria-label="Navigation">
+        <button class="tab active" data-tab="chat"><span>💬</span> Chat</button>
+        <button class="tab" data-tab="metrics"><span>📊</span> Analytics</button>
+        <button class="tab" data-tab="knowledge"><span>📚</span> Knowledge Base</button>
       </nav>
 
       <div class="side-card">
-        <div class="side-card-title"><span class="dot" id="status-dot"></span> حالة النظام</div>
-        <p id="mode-label">جاري الفحص…</p>
-        <small>كل إجابة مربوط بمصدر من مستندات المتجر. لو ما لقينا إجابة موثوقة، بنحوّل لموظف.</small>
+        <div class="side-card-title"><span class="dot" id="status-dot"></span> System status</div>
+        <p id="mode-label">Checking…</p>
+        <small>Every answer links to a source from the knowledge base. If no reliable answer is found, the request is routed to a human.</small>
       </div>
 
       <div class="side-foot">AI Customer Support · v1.0</div>
@@ -36,26 +36,26 @@
       <section class="view active" id="view-chat">
         <header class="view-head">
           <div>
-            <h1>مساعد خدمة العملاء</h1>
-            <p>جرّب سؤال عن الإرجاع، الشحن، الأسعار، أو الحساب.</p>
+            <h1>AI Customer Support Agent</h1>
+            <p>Ask about returns, shipping, pricing, or account security.</p>
           </div>
-          <span class="pill" id="health-pill">جاري التحميل…</span>
+          <span class="pill" id="health-pill">Loading…</span>
         </header>
 
         <div class="chat-card">
           <div class="messages" id="messages">
             <div class="welcome">
               <div class="welcome-icon">👋</div>
-              <h2>أهلاً بك!</h2>
-              <p>أنا مساعد نوفا ستور. أقدر أجاوب من المستندات الرسمية، وأقول لك مصدر الإجابة، وأحوّلك لموظف لو احتجت.</p>
+              <h2>Hi there!</h2>
+              <p>I'm the Nova Store assistant. I answer from our official documents, show you the source, and hand you over to a human when needed.</p>
             </div>
           </div>
 
           <div class="chips" id="chips"></div>
 
           <form class="composer" id="composer">
-            <textarea id="input" rows="1" placeholder="اكتب سؤالك هنا…" aria-label="رسالة العميل"></textarea>
-            <button type="submit" id="send">إرسال <span>↵</span></button>
+            <textarea id="input" rows="1" placeholder="Type your question…" aria-label="Customer message"></textarea>
+            <button type="submit" id="send">Send <span>↵</span></button>
           </form>
         </div>
       </section>
@@ -63,18 +63,18 @@
       <section class="view" id="view-metrics">
         <header class="view-head">
           <div>
-            <h1>لوحة القياس</h1>
-            <p>أرقام حية من المحادثات والتقييمات داخل الجلسة الحالية.</p>
+            <h1>Analytics</h1>
+            <p>Live numbers from conversations and ratings in this session.</p>
           </div>
-          <button class="ghost-btn" id="refresh-metrics">تحديث ↻</button>
+          <button class="ghost-btn" id="refresh-metrics">Refresh ↻</button>
         </header>
         <div class="stat-grid" id="stat-grid"></div>
         <div class="panel">
-          <h3>توزيع المحادثات</h3>
+          <h3>Conversation breakdown</h3>
           <div id="bar-chart" class="bar-chart"></div>
         </div>
         <div class="panel">
-          <h3>آخر المحادثات</h3>
+          <h3>Recent conversations</h3>
           <div class="table-wrap" id="recent-table"></div>
         </div>
       </section>
@@ -82,10 +82,10 @@
       <section class="view" id="view-knowledge">
         <header class="view-head">
           <div>
-            <h1>قاعدة المعرفة</h1>
-            <p>المستندات اللي بيقرأ منها المساعد. تقدر تضيف ملف markdown وتعيد الفهرسة.</p>
+            <h1>Knowledge Base</h1>
+            <p>Documents the agent retrieves from. Add a markdown file and re-index.</p>
           </div>
-          <button class="ghost-btn" id="reload-knowledge">إعادة فهرسة ↻</button>
+          <button class="ghost-btn" id="reload-knowledge">Re-index ↻</button>
         </header>
         <div class="doc-grid" id="doc-grid"></div>
       </section>

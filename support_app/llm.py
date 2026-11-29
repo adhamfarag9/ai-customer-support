@@ -8,12 +8,12 @@ import httpx
 
 from . import config
 
-SYSTEM_PROMPT = """أنت مساعد خدمة عملاء محترف لمتجر «{brand}». قواعد صارمة:
-1. أجب بالعربية بأسلوب مهني ودي ومختصر (من جملة إلى 6 جمل).
-2. استخدم المعلومات الموجودة في «السياق» فقط. لا تخترع أرقاماً أو سياسات أو مواعيد.
-3. إن لم يحتوِ السياق على إجابة واضحة، قل حرفياً: «لا أملك معلومات كافية لتأكيد ذلك وسأحوّل طلبك إلى فريق مختص.»
-4. اذكر اسم المقالة أو القسم الذي استندت إليه بين قوسين في نهاية الإجابة.
-5. لا تذكر أنك تقرأ سياقاً مرفقاً أو أنك نموذج ذكاء اصطناعي."""
+SYSTEM_PROMPT = """You are a professional customer support agent for {brand}. Strict rules:
+1. Answer in English, in a professional and friendly tone, in 1 to 6 sentences.
+2. Use only the information in the CONTEXT. Never invent numbers, policies, or dates.
+3. If the context does not contain a clear answer, say exactly: "I don't have enough information to confirm that. I'm routing your request to a specialist."
+4. Cite the article or section you relied on in parentheses at the end of the answer.
+5. Never mention the context, retrieval, or that you are an AI model."""
 
 
 @dataclass
@@ -26,9 +26,7 @@ def build_context(results) -> str:
     blocks = []
     for result in results:
         chunk = result.chunk
-        blocks.append(
-            f"### المصدر: {chunk.title} — {chunk.section}\n{chunk.text}"
-        )
+        blocks.append(f"### Source: {chunk.title} — {chunk.section}\n{chunk.text}")
     return "\n\n".join(blocks)
 
 
@@ -41,13 +39,10 @@ async def generate_answer(message: str, context: str) -> LLMResult:
         "temperature": 0.2,
         "max_tokens": 500,
         "messages": [
-            {
-                "role": "system",
-                "content": SYSTEM_PROMPT.format(brand=config.BRAND_NAME),
-            },
+            {"role": "system", "content": SYSTEM_PROMPT.format(brand=config.BRAND_NAME)},
             {
                 "role": "user",
-                "content": f"سؤال العميل:\n{message}\n\nالسياق:\n{context}",
+                "content": f"Customer question:\n{message}\n\nContext:\n{context}",
             },
         ],
     }

@@ -1,20 +1,20 @@
 ---
-title: استكشاف الأخطاء الشائعة
-keywords: مشكلة, خطأ, تطبيق, app, دفع, كوبون, قسيمة, خصم, ايميل, اشعارات, troubleshooting
+title: Troubleshooting Common Issues
+keywords: troubleshooting, payment failed, coupon not working, app crash, error, support, دفع, كوبون, تطبيق
 ---
-# استكشاف الأخطاء الشائعة
+# Troubleshooting Common Issues
 
-## الدفع لا يكتمل
-تأكد من أن البطاقة فعالة وأن رصيدها كافٍ، ثم جرّب متصفحاً آخر أو وضع التصفح الخاص. إذا ظهر خطأ «تعذّر التحقق»، تواصل مع بنكك لتأكيد عملية الشراء. لا تُكرر محاولة الدفع أكثر من 3 مرات في الساعة لتجنب حجز مؤقت يعود تلقائياً خلال 24 ساعة.
+## Payment will not go through
+Make sure the card is active and has sufficient balance, then try another browser or private mode. If you see a "verification failed" message, confirm the purchase with your bank. Do not retry more than 3 times in an hour to avoid a temporary hold that is released automatically within 24 hours.
 
-## الكوبون أو قسيمة الخصم لا تعمل
-تحقق من تاريخ انتهاء الكوبون ومن الحد الأدنى لقيمة الطلب، وتأكد من إدخال الرمز بدون مسافات وبنفس حالة الأحرف. بعض قسائم الخصم تعمل على منتجات محددة أو لمرة واحدة لكل حساب. لا يمكن دمج كوبونين في الطلب نفسه.
+## Coupon or promo code is not applied
+Check the expiry date and the minimum order value, then enter the code without spaces and with exact capitalization. Some coupons apply only to selected products or once per account. Two coupons cannot be combined in one order.
 
-## التطبيق لا يفتح أو يتجمد
-أغلق التطبيق تماماً ثم أعد فتحه، وتأكد من تثبيت أحدث إصدار. جرّب حذف ذاكرة التطبيق من إعدادات الهاتف دون حذف البيانات. إذا استمرت المشكلة، أرسل نوع الجهاز ونظام التشغيل وصورة لرسالة الخطأ إلى الدعم.
+## App will not open or keeps freezing
+Close the app completely and reopen it, then make sure you have the latest version installed. Try clearing the app cache from your phone settings without deleting data. If the problem continues, send the device model, operating system version, and a screenshot of the error to support.
 
-## لم تصلك رسائل التأكيد
-تحقق من مجلد البريد غير الهام وأضف عنوان المرسل إلى قائمة جهات الاتصال. تأكد من أن البريد المسجل في الحساب صحيح. يمكن إعادة إرسال رسالة التأكيد من صفحة «طلباتي» في أي وقت خلال 30 يوماً من الشراء.
+## Confirmation emails are missing
+Check your spam folder and add our sender address to your contacts. Verify that the email registered on your account is correct. You can resend order confirmations from "My Orders" at any time within 30 days of purchase.
 
-## متى أتواصل مع الدعم البشري؟
-تواصل مع الدعم إذا كانت المشكلة خارج الحالات السابقة، أو إذا ظهرت رسالة خطأ غير مفهومة، أو إذا لزم الوصول إلى بيانات الحساب. أرفق رقم الطلب أو رقم التذكرة وصورة توضيحية لتسريع الرد. الرد خلال ساعتين في أيام العمل.
+## When to contact a human agent
+Contact support if the issue is not covered above, if you see an unfamiliar error message, or if you need access to account data. Include your order number or ticket reference and a screenshot to speed up the reply. We respond within two business hours.

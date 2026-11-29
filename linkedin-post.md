@@ -1,21 +1,21 @@
-# منشور LinkedIn جاهز (انسخه وعدّل الرابط بين الأقواس)
+# Ready-to-post LinkedIn draft (replace the links in brackets)
 
-بنيت مساعد خدمة عملاء ما بياخدش معلومة من فراغ.
+I built a customer support agent that doesn't make things up.
 
-الفكرة بسيطة: بدل ما نبعت للعميل رد generic، المساعد يقرأ مستندات المتجر فعلياً، يرجّع الإجابة **مع اسم المقالة والقسم اللي بيستند له**، ويقول درجة الثقة. ولو السؤال برة المعرفة... ما يكذبش. يفتح تذكرة ويحوّله للقسم الصح.
+Simple idea: instead of sending a generic reply, the agent reads the store's own documents, returns the answer **with the article and section it came from**, shows a confidence score, and — if the question is outside that knowledge — opens a ticket and routes it to the right team.
 
-في النسخة دي:
-• إجابات عربية وإنجليزية من 5 مستندات سياسات
-• تقييم ثقة + تحويل تلقائي للشحن / المرتجعات / الفوترة / الأمان
-• لوحة CSAT ونسبة الحل المباشر وزمن الاستجابة
-• شغّال من غير API key، ولما تحط مفتاح بيتحول لـ LLM مع نفس المصادر
-• 14 سؤال اختبار: 100% اختيار مصدر صح، 100% قرار إجابة/تحويل صح
+What's inside:
+• English-first answers from 5 policy documents (Arabic still works as a fallback)
+• Confidence scoring + automatic routing to Shipping, Returns, Billing, Security, or General Support
+• Live CSAT, direct-resolution rate, and response-time dashboard
+• Runs with no API key; add a key and it switches to an LLM with the same citations
+• 14 test questions: 100% correct source, 100% correct answer/handoff decision
 
-اللي عجبتني أكتر إن تخصيصه لعميل جديد بيحصل بتغيير ملفات markdown بس + سطرين في الإعدادات. يعني أقدر أبنيه لمجال مختلف في نفس اليوم.
+The part I liked most: customising it for a new client only means replacing markdown files and two environment variables. I can ship one for a completely different industry in the same day.
 
-الرابط: (ضع رابط الـ GitHub هنا)
-النسخة الحية: (ضع رابط الديبلوي هنا)
+Repo: [add GitHub URL here]
+Live demo: [add deployed URL here]
 
-لو عندك فريق دعم بيتكرر فيه نفس الأسئلة، قولّي في كومنت وإقولك إيه المستندات اللي لازم نبدأ بيها 👇
+If your support team keeps answering the same questions, comment below and I'll tell you which documents we should start with 👇
 
-#AI #CustomerSupport #RAG #FastAPI #Portfolio #Backend #Automation #ArabicTech
+#AI #CustomerSupport #RAG #FastAPI #Portfolio #Backend #Automation #LLM

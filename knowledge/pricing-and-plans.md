@@ -1,20 +1,20 @@
 ---
-title: الأسعار والباقات والاشتراكات
-keywords: سعر, اسعار, تكلفة, اشتراك, باقه, خطة, plan, pricing, فاتورة, دفع, الغاء, تجربة مجانية
+title: Pricing and Plans
+keywords: pricing, price, plans, subscription, billing, cancel, trial, invoice, سعر, اشتراك, باقة
 ---
-# الأسعار والباقات والاشتراكات
+# Pricing and Plans
 
-## الباقات المتاحة
-الباقة الأساسية مجانية وتشمل ميزات الأساس لمستخدم واحد. باقة المحترف تكلف 49 ر.س شهرياً وتشمل تقارير متقدمة وحتى 5 مستخدمين. باقة المؤسسة تكلف 199 ر.س شهرياً وتشمل تكاملات مخصصة ودعماً ذا أولوية وعدد مستخدمين غير محدود. تظهر الأسعار شاملة الضريبة في صفحة التسعير.
+## Available plans
+The Basic plan is free and covers core features for one user. The Pro plan costs $12 per month and includes advanced reports and up to 5 users. The Enterprise plan costs $49 per month with custom integrations, priority support, and unlimited users. All displayed prices include tax.
 
-## التجربة المجانية
-يمكن تجربة باقة المحترف مجاناً لمدة 14 يوماً دون إدخال بطاقة ائتمان. عند انتهاء التجربة يمكن الاختيار بين الترقية إلى باقة مدفوعة أو الاستمرار على الباقة الأساسية مجاناً. لا تُحتسب أي رسوم تلقائياً بعد انتهاء التجربة.
+## Free trial
+You can try the Pro plan free for 14 days without entering a credit card. When the trial ends, choose to upgrade to a paid plan or continue on the free Basic plan. No charges are applied automatically after the trial.
 
-## تغيير الباقة أو ترقيتها
-يمكن ترقية الباقة أو خفضها في أي وقت من «إعدادات الحساب» ← «الاشتراك». الترقية تُفعّل فوراً ويُحتسب الفرق نسبياً على الفترة المتبقية. خفض الباقة يُفعّل في بداية دورة الفاتورة التالية، وتبقى الميزات القديمة حتى ذلك الحين.
+## Change or upgrade your plan
+Upgrade or downgrade any time in "Account Settings" → "Subscription". Upgrades apply immediately and the difference is charged proportionally for the remaining period. Downgrades apply at the start of the next billing cycle, and your old features stay active until then.
 
-## إلغاء الاشتراك
-لإلغاء الاشتراك افتح «إعدادات الحساب» ← «الاشتراك» ← «إلغاء التجديد». يبقى الاشتراك سارياً حتى نهاية الفترة المدفوعة، ولا تُسترد رسوم الفترة الحالية. بعد الإلغاء يعود الحساب إلى الباقة الأساسية مع احتفاظ بالبيانات.
+## Cancel your subscription
+Go to "Account Settings" → "Subscription" → "Cancel renewal". The subscription stays active until the end of the paid period, and fees for the current period are not refunded. After cancellation the account returns to the Basic plan and your data is kept.
 
-## الفاتورة وطرق الدفع
-تُصدر الفاتورة إلكترونياً في أول كل شهر وتُرسل إلى البريد المسجل. نقبل البطاقات الائتمانية وبطاقات الخصم والدفع الإلكتروني. يمكن تغيير وسيلة الدفع من صفحة الاشتراك في أي وقت. إذا فشل الدفع تُرسل تنبيهات لمدة 3 أيام قبل إيقاف الباقة مؤقتاً.
+## Invoices and payment methods
+Invoices are issued electronically on the first of each month and emailed to the registered address. We accept credit cards, debit cards, and online payment methods. You can change your payment method in the subscription page at any time. If a payment fails, we send reminders for 3 days before temporarily suspending the plan.
