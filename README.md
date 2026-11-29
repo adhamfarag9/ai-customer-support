@@ -1,36 +1,117 @@
-# AI Customer Support — grounded answers, citations & smart handoff
+<div align="center">
 
-A portfolio-ready support agent. A customer asks a question; the agent returns an **answer linked to a source from the knowledge base**, shows a **confidence score**, and — when no reliable answer exists — **creates a ticket and routes the request to the right team**. Live analytics included.
+# AI Customer Support
 
-> English-first by design. It runs immediately **without an API key** in demo mode (answers extracted from the documents). Add an OpenAI-compatible key and it switches to generative answers using the same sources and the same handoff logic. If the key fails, it silently falls back. Arabic queries still work through the synonym layer.
->
-> Be precise when pitching to a client: demo mode is **classical retrieval (BM25) + extractive answers**, not a language model. The generative AI part is LLM mode. Both modes share citations, confidence scoring and human handoff.
+**Grounded answers, visible sources, confidence scoring and automatic human handoff — in a client-ready demo.**
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009485?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+![Tests](https://img.shields.io/badge/tests-15%20passed-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![PRs](https://img.shields.io/badge/PRs-welcome-orange)
+
+**Live demo:** [add deployed URL here] · **API docs:** `/docs` · **LinkedIn draft:** [`linkedin-post.md`](linkedin-post.md)
+
+</div>
 
 ---
 
-## Why a client should care
+## The pitch
 
-| Client problem | What this project does |
+Most support bots either invent answers or send everyone to a human. This one does neither:
+
+- It retrieves from **the client's own knowledge base**, not from a generic model memory.
+- Every answer shows **the article and section it came from**.
+- A **confidence score** decides whether to answer or to create a ticket.
+- Out-of-scope questions are **routed to the right team** with a ticket reference.
+- A live dashboard shows **resolution rate, CSAT, handoffs and latency**.
+
+Built as a portfolio piece that can be re-branded for a real client in under an hour.
+
+| Client problem | What this project delivers |
 |---|---|
-| Generic replies unrelated to their business | RAG over their own markdown docs, with article and section cited in the reply |
-| Fear of AI hallucinations | Confidence score + refusal when retrieval is weak |
-| Lost customer requests | Automatic handoff to the right team + ticket reference + ticket log |
-| No way to measure value | CSAT, direct-resolution rate, and response-time dashboard |
-| Hard to evaluate | English RTL-free demo UI, 6 ready examples, and `/docs` for the API |
+| "Our bot gives generic answers" | RAG over markdown docs, with citations in each reply |
+| "We're afraid of hallucinations" | Confidence threshold + refusal when retrieval is weak |
+| "Requests get lost" | Ticket + team routing + ticket log |
+| "We can't measure the value" | CSAT, direct-resolution rate and response-time analytics |
+| "We need it in our language" | English-first UI; hidden Arabic synonym layer for bilingual customers |
+
+---
+
+## Highlights
+
+- **Zero-key startup.** Runs offline with BM25 retrieval and extractive answers.
+- **Optional LLM mode.** Drop in an OpenAI-compatible key and answers become generative — same sources, same handoff rules.
+- **No heavy ML dependencies.** Retrieval is pure Python (`bm25` from scratch); no sklearn, no vector DB required to demo.
+- **Self-contained UI.** Vanilla HTML/CSS/JS — no CDN, no build step, no framework lock-in.
+- **Evaluated.** 14 English questions, 100% top-1 source accuracy and 100% answer/handoff accuracy.
+- **Tested.** 15 tests covering retrieval, engine decisions, API, LLM path and failure fallback.
 
 ---
 
 ## Quick start
 
 ```powershell
-# from inside this folder
+git clone [add GitHub URL here]
+cd ai-customer-support
+
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+
 .\run.ps1
 ```
 
-Or from `cmd`: `run.bat`. Open <http://127.0.0.1:8000> for the chat UI and <http://127.0.0.1:8000/docs> for the API.
+Open:
 
-### Enable generative mode (optional)
+| URL | What it is |
+|---|---|
+| <http://127.0.0.1:8000> | Chat UI + Analytics + Knowledge Base |
+| <http://127.0.0.1:8000/docs> | Interactive Swagger API |
+| <http://127.0.0.1:8000/health> | Uptime probe |
+
+Try one of the suggested chips, e.g. **"How long do returns take?"**
+
+<details>
+<summary><strong>Example response</strong></summary>
+
+```json
+{
+  "answer": "Any unused item in its original condition can be returned within 14 days of delivery. After that window, a return cannot be started from the customer account...",
+  "sources": [
+    {
+      "doc": "returns-and-refunds",
+      "title": "Returns and Refunds Policy",
+      "section": "Return window",
+      "excerpt": "Any unused item in its original condition can be returned within 14 days..."
+    }
+  ],
+  "confidence": 0.702,
+  "action": "answer",
+  "mode": "offline",
+  "latency_ms": 6
+}
+
+```
+
+</details>
+
+---
+
+## Demo mode vs LLM mode
+
+Be precise when presenting this project: the two modes are genuinely different.
+
+| | Demo mode (default) | LLM mode |
+|---|---|---|
+| Requires key | No | Yes |
+| How answers are made | BM25 ranking + extractive sentences | OpenAI-compatible model, grounded in retrieved context |
+| Citations | Yes | Yes |
+| Confidence + handoff | Yes | Yes |
+| Honest label | `demo mode: answers extracted from documents` | `LLM connected` |
+| `mode` field | `offline` | `llm` |
+
+Enable LLM mode:
 
 ```powershell
 copy .env.example .env
@@ -42,35 +123,40 @@ LLM_BASE_URL=https://api.openai.com/v1
 LLM_MODEL=gpt-4o-mini
 ```
 
-`OpenRouter`, `Groq`, and `Together` also work — just change `LLM_BASE_URL` and `LLM_MODEL`. A bad key or a network failure falls back to extracted answers instead of crashing.
+Restart the app. OpenAI, OpenRouter, Groq and Together all work — change `LLM_BASE_URL` and `LLM_MODEL`. A bad key or a network failure falls back to extracted answers instead of crashing.
+
+> Suggested client-facing wording: *"A grounded support agent that reads your documents, cites sources, and hands off when unsure. It runs in a zero-key demo mode and switches to a live LLM as soon as a key is added."*
 
 ---
 
-## Architecture
+## How it works
 
 ```mermaid
 flowchart LR
-    A[Customer question] --> B[Lowercase + punctuation + light stemming + synonyms]
-    B --> C[BM25 over markdown chunks]
-    C --> D{Confidence >= 0.42?}
-    D -->|Yes| E[Optional LLM or extractive answer]
-    D -->|No| F[Ticket + team routing]
-    E --> G[Answer + sources + confidence]
-    F --> G
-    G --> H[CSAT + live metrics]
+    Q[Customer question] --> N[Normalize + light stemming + synonyms]
+    N --> B[BM25 over markdown chunks]
+    B --> C{Confidence ≥ 0.42?}
+    C -->|Yes| L{LLM key present?}
+    L -->|Yes| G[LLM answer from context]
+    L -->|No| E[Extractive answer]
+    C -->|No| T[Ticket + team routing]
+    G --> R[Answer + sources + confidence]
+    E --> R
+    T --> R
+    R --> M[CSAT + live metrics]
 ```
 
-### Files worth reading
+### Retrieval
 
-| File | Role |
-|---|---|
-| `support_app/retrieval.py` | Normalization, English/Arabic synonyms, BM25 from scratch (no sklearn) |
-| `support_app/knowledge.py` | Splits markdown into citable chunks with section titles |
-| `support_app/engine.py` | Confidence scoring, answer/handoff decision, extractive answer |
-| `support_app/llm.py` | OpenAI-compatible client with silent fallback |
-| `support_app/metrics.py` | Persists conversations, ratings, and tickets to `data/metrics.json` |
-| `support_app/main.py` | API endpoints + static UI |
-| `static/` | Chat UI + analytics + knowledge manager (no CDN, no external assets) |
+`support_app/retrieval.py` implements normalization, a curated synonym layer and BM25 ranking from scratch. English is primary; Arabic variants are normalized and matched as a bonus, so bilingual customers still get an English answer.
+
+### Decision
+
+`support_app/engine.py` combines retrieval score, query coverage and the gap between the top two results. Below the threshold, no answer is generated — a ticket is created and the question is routed to Shipping, Returns, Billing, Security, or General Support.
+
+### Persistence
+
+Conversations, ratings and tickets are written to `data/metrics.json`. Swap `MetricsStore` for a database in production.
 
 ---
 
@@ -78,20 +164,20 @@ flowchart LR
 
 | Method | Path | Purpose |
 |---|---|---|
-| `GET` | `/api/health` | Status, document count, LLM mode |
+| `GET` | `/api/health` | Status, document/chunk counts, LLM mode |
+| `GET` | `/health` | Uptime probe alias |
 | `POST` | `/api/chat` | `{message, session_id}` → answer, sources, confidence, action |
-| `POST` | `/api/feedback` | `{message_id, rating, comment}` updates CSAT |
-| `GET` | `/api/metrics` | Resolution rate, handoffs, CSAT, avg confidence and latency |
+| `POST` | `/api/feedback` | `{message_id, rating, comment}` → updates CSAT |
+| `GET` | `/api/metrics` | Resolution rate, handoffs, CSAT, averages |
 | `GET` | `/api/tickets` | Tickets created by handoffs |
 | `GET` | `/api/knowledge` | Documents and chunk counts |
-| `POST` | `/api/knowledge/reload` | Re-index after editing the markdown files |
-
-Example:
+| `POST` | `/api/knowledge/reload` | Re-index after editing markdown files |
+| `GET` | `/favicon.ico` | SVG icon |
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/chat \
   -H "Content-Type: application/json" \
-  -d "{\"message\":\"How long do returns take?\"}"
+  -d '{"message": "When will my order arrive?"}'
 ```
 
 ---
@@ -103,40 +189,109 @@ python scripts/evaluate.py
 python -m pytest -q
 ```
 
-Results saved in [`demo/eval_results.json`](demo/eval_results.json):
+| Metric | Result |
+|---|---|
+| Top-1 source accuracy | **100%** — 14/14 English questions |
+| Answer vs handoff decision | **100%** — 14/14 |
+| Tests | **15 passed** |
+| Out-of-scope handling | Escalated to tickets, no invented answers |
 
-- **Top-1 source accuracy: 100%** over 14 English questions.
-- **Answer/handoff decision accuracy: 100%**.
-- Out-of-scope questions become tickets instead of invented answers.
-
-> Numbers come from demo mode (no API key). Re-run after enabling an LLM if you want to compare.
+Full report: [`demo/eval_results.json`](demo/eval_results.json) · Test set: [`tests/eval_set.json`](tests/eval_set.json)
 
 ---
 
-## Customize for a client
+## Project layout
 
-1. Replace `knowledge/*.md` with the client's policies. Same shape: frontmatter with `title` and `keywords`, then `##` sections.
+```text
+ai-customer-support/
+├── support_app/
+│   ├── main.py          # API + static UI mounting
+│   ├── engine.py        # Confidence, answer/escalation, routing
+│   ├── retrieval.py     # Normalization, synonyms, BM25
+│   ├── knowledge.py     # Markdown → citable chunks
+│   ├── llm.py           # OpenAI-compatible client + fallback
+│   ├── metrics.py       # Conversations, ratings, tickets
+│   ├── models.py        # Pydantic request/response schemas
+│   └── config.py        # Environment configuration
+├── knowledge/           # 5 English policy documents
+├── static/              # Chat, analytics and knowledge UI
+├── tests/               # Retrieval, engine, API and LLM tests
+├── scripts/evaluate.py  # Evaluation runner
+├── demo/eval_results.json
+├── tests/eval_set.json
+├── linkedin-post.md     # Ready-to-post promotional draft
+├── run.ps1 / run.bat
+├── Dockerfile
+└── README.md
+```
+
+---
+
+## Adapt it to a client
+
+1. Replace `knowledge/*.md` with their policies. Keep the frontmatter shape: `title`, `keywords`, then `##` sections.
 2. Set `BRAND_NAME` and `SUPPORT_EMAIL` in `.env`.
 3. Add domain terms to `SYNONYMS` in `support_app/retrieval.py`.
-4. Click "Re-index" in the UI or call `POST /api/knowledge/reload`.
-5. Replace `tests/eval_set.json` with real questions from their domain and re-run `python scripts/evaluate.py`.
+4. Click **Re-index** in the UI or call `POST /api/knowledge/reload`.
+5. Replace `tests/eval_set.json` with real questions from their domain and re-run the evaluator.
+6. Change the UI copy in `static/index.html` and `static/app.js` if the brand voice differs.
 
-That turns this into a **service template** you can pitch on LinkedIn as: *"I'll build you a support agent that reads your knowledge, not a generic chatbot."*
-
----
-
-## Deploy (Render example)
-
-- **Build Command:** `pip install -r requirements.txt`
-- **Start Command:** `uvicorn support_app.main:app --host 0.0.0.0 --port $PORT`
-- **Environment Variables:** `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, `BRAND_NAME`, `SUPPORT_EMAIL`
-
-Put the live URL in the first comment of your LinkedIn post for extra reach. A ready-to-post draft is in [`linkedin-post.md`](linkedin-post.md).
+That turns this repo into a **service template**, not just a demo: *"I'll build you a support agent that reads your knowledge, not a generic chatbot."*
 
 ---
 
-## Production notes
+## Deployment
 
-- Storage is in-memory plus a JSON file, good for a demo. In production swap `MetricsStore` for a database and keep sessions in Redis.
-- Add rate limiting and auth to `/api/chat` before opening it to the public.
-- For a large corpus, replace BM25 with embeddings + a vector DB while keeping the same `search()` interface.
+### Docker
+
+```bash
+docker build -t ai-customer-support .
+docker run -p 8000:8000 --env-file .env ai-customer-support
+```
+
+### Render
+
+| Setting | Value |
+|---|---|
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `uvicorn support_app.main:app --host 0.0.0.0 --port $PORT` |
+| Env Vars | `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, `BRAND_NAME`, `SUPPORT_EMAIL` |
+
+Put the live URL into [`linkedin-post.md`](linkedin-post.md) before posting.
+
+---
+
+## Roadmap
+
+- [ ] Swap BM25 for embeddings + a vector DB behind the same `search()` interface
+- [ ] Add API auth and rate limiting before public exposure
+- [ ] Persist metrics to PostgreSQL and sessions to Redis
+- [ ] Embeddable chat widget for client websites
+- [ ] Email notifications for created tickets
+- [ ] Optional multilingual UI switch
+
+---
+
+## Contributing
+
+Contributions are welcome. Fork the repo, create a branch, add tests for any behaviour change, and run:
+
+```bash
+python -m pytest -q
+python scripts/evaluate.py
+```
+
+---
+
+## License
+
+[MIT](LICENSE) — free to use, modify and ship for client work.
+
+---
+
+<div align="center">
+
+Built as a portfolio project for custom AI/automation work.
+**Questions or a client idea? Open an issue or reach out via LinkedIn.**
+
+</div>
