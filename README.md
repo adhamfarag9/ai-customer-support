@@ -3,6 +3,8 @@
 A portfolio-ready support agent. A customer asks a question; the agent returns an **answer linked to a source from the knowledge base**, shows a **confidence score**, and — when no reliable answer exists — **creates a ticket and routes the request to the right team**. Live analytics included.
 
 > English-first by design. It runs immediately **without an API key** in demo mode (answers extracted from the documents). Add an OpenAI-compatible key and it switches to generative answers using the same sources and the same handoff logic. If the key fails, it silently falls back. Arabic queries still work through the synonym layer.
+>
+> Be precise when pitching to a client: demo mode is **classical retrieval (BM25) + extractive answers**, not a language model. The generative AI part is LLM mode. Both modes share citations, confidence scoring and human handoff.
 
 ---
 
