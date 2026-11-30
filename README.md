@@ -10,7 +10,7 @@
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![PRs](https://img.shields.io/badge/PRs-welcome-orange)
 
-**Live demo:** [add deployed URL here] · **API docs:** `/docs` · **LinkedIn draft:** [`linkedin-post.md`](linkedin-post.md)
+**Repository:** [adhamfarag9/ai-customer-support](https://github.com/adhamfarag9/ai-customer-support) · **API docs:** `/docs` · **LinkedIn draft:** [`linkedin-post.md`](linkedin-post.md)
 
 </div>
 
@@ -52,7 +52,7 @@ Built as a portfolio piece that can be re-branded for a real client in under an 
 ## Quick start
 
 ```powershell
-git clone [add GitHub URL here]
+git clone https://github.com/adhamfarag9/ai-customer-support.git
 cd ai-customer-support
 
 python -m venv .venv
@@ -257,7 +257,7 @@ docker run -p 8000:8000 --env-file .env ai-customer-support
 | Start Command | `uvicorn support_app.main:app --host 0.0.0.0 --port $PORT` |
 | Env Vars | `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, `BRAND_NAME`, `SUPPORT_EMAIL` |
 
-Put the live URL into [`linkedin-post.md`](linkedin-post.md) before posting.
+After deployment, add the live URL to the header of [`linkedin-post.md`](linkedin-post.md) before posting.
 
 ---
 

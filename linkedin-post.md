@@ -1,4 +1,4 @@
-# Ready-to-post LinkedIn draft (replace the links in brackets)
+# Ready-to-post LinkedIn draft
 
 I built a customer support agent that doesn't make things up.
 
@@ -13,8 +13,8 @@ What's inside:
 
 The part I liked most: customising it for a new client only means replacing markdown files and two environment variables. I can ship one for a completely different industry in the same day.
 
-Repo: [add GitHub URL here]
-Live demo: [add deployed URL here]
+Repo: https://github.com/adhamfarag9/ai-customer-support
+Live demo: link in the first comment once deployed
 
 If your support team keeps answering the same questions, comment below and I'll tell you which documents we should start with 👇
 
