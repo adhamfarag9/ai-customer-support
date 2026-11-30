@@ -29,7 +29,7 @@ Attach 5–6 images as a **carousel/PDF post**. Put this text in each slide, the
 ### Slide 3 — Analytics screenshot
 
 **On-image text:**
-> Live metrics, not vanity charts:
+> Session metrics, not vanity charts:
 > • Direct-resolution rate
 > • CSAT
 > • Human handoffs
@@ -42,7 +42,7 @@ Attach 5–6 images as a **carousel/PDF post**. Put this text in each slide, the
 ### Slide 4 — Knowledge Base screenshot
 
 **On-image text:**
-> Teaching it takes minutes.
+> Updating it takes minutes.
 >
 > 1. Drop in a markdown file
 > 2. Click **Re-index**
@@ -78,6 +78,8 @@ Attach 5–6 images as a **carousel/PDF post**. Put this text in each slide, the
 ## First comment (post it immediately after publishing)
 
 > Code + technical write-up: https://github.com/adhamfarag9/ai-customer-support
+>
+> These screenshots are from a local demo build, not a hosted service. I build and deploy per client.
 >
 > Happy to answer questions about the architecture, evaluation, or how I'd adapt it to a different industry.
 

@@ -2,7 +2,7 @@
 
 # AI Customer Support
 
-**Grounded answers, visible sources, confidence scoring and automatic human handoff — in a client-ready demo.**
+**Grounded answers, visible sources, confidence scoring and automatic human handoff — in a local, portfolio-ready demo.**
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009485?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
@@ -13,6 +13,8 @@
 **Repository:** [adhamfarag9/ai-customer-support](https://github.com/adhamfarag9/ai-customer-support) · **API docs:** `/docs` · **LinkedIn post:** [`linkedin-post.md`](linkedin-post.md) · **Carousel plan:** [`linkedin-carousel.md`](linkedin-carousel.md)
 
 </div>
+
+> **Status: local demo only.** This project runs on `127.0.0.1` for portfolio/demo purposes. It is **not** a hosted service and is **not** ready for commercial production use. No uptime/SLA, security, or compliance guarantees are provided. The "Nova Store" policies in [`knowledge/`](knowledge/) are **fictional sample data**, not real business commitments. See [Production notes](#deployment) and the [roadmap](#roadmap).
 
 ---
 
@@ -68,7 +70,7 @@ Open:
 |---|---|
 | <http://127.0.0.1:8000> | Chat UI + Analytics + Knowledge Base |
 | <http://127.0.0.1:8000/docs> | Interactive Swagger API |
-| <http://127.0.0.1:8000/health> | Uptime probe |
+| <http://127.0.0.1:8000/health> | Health probe |
 
 Try one of the suggested chips, e.g. **"How long do returns take?"**
 
@@ -165,7 +167,7 @@ Conversations, ratings and tickets are written to `data/metrics.json`. Swap `Met
 | Method | Path | Purpose |
 |---|---|---|
 | `GET` | `/api/health` | Status, document/chunk counts, LLM mode |
-| `GET` | `/health` | Uptime probe alias |
+| `GET` | `/health` | Health probe alias |
 | `POST` | `/api/chat` | `{message, session_id}` → answer, sources, confidence, action |
 | `POST` | `/api/feedback` | `{message_id, rating, comment}` → updates CSAT |
 | `GET` | `/api/metrics` | Resolution rate, handoffs, CSAT, averages |
@@ -213,13 +215,15 @@ ai-customer-support/
 │   ├── metrics.py       # Conversations, ratings, tickets
 │   ├── models.py        # Pydantic request/response schemas
 │   └── config.py        # Environment configuration
-├── knowledge/           # 5 English policy documents
+├── knowledge/           # 5 fictional English policy documents (sample data)
 ├── static/              # Chat, analytics and knowledge UI
 ├── tests/               # Retrieval, engine, API and LLM tests
 ├── scripts/evaluate.py  # Evaluation runner
 ├── demo/eval_results.json
 ├── tests/eval_set.json
-├── linkedin-post.md     # Ready-to-post promotional draft
+├── linkedin-post.md     # LinkedIn service-announcement draft
+├── linkedin-carousel.md # Screenshot carousel plan
+├── render.yaml          # Optional deployment blueprint
 ├── run.ps1 / run.bat
 ├── Dockerfile
 └── README.md
@@ -241,6 +245,8 @@ That turns this repo into a **service template**, not just a demo: *"I'll build 
 ---
 
 ## Deployment
+
+**Nothing in this repository is deployed.** The instructions below are examples for you to run yourself if you choose to host a copy.
 
 ### Docker
 
