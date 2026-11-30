@@ -50,6 +50,16 @@ Built as a portfolio piece that can be re-branded for a real client in under an 
 
 ---
 
+## Screenshots
+
+Captured from a **local demo run** on `127.0.0.1` — not from a hosted service.
+
+![Nova Store AI Support — banner](assets/screenshots/01-banner.png)
+
+![Nova Store AI Support — full showcase](assets/screenshots/02-showcase.png)
+
+---
+
 ## Quick start
 
 ```powershell
@@ -220,8 +230,7 @@ ai-customer-support/
 ├── scripts/evaluate.py  # Evaluation runner
 ├── demo/eval_results.json
 ├── tests/eval_set.json
-├── linkedin-post.md     # LinkedIn service-announcement draft
-├── linkedin-carousel.md # Screenshot carousel plan
+├── assets/screenshots/  # Demo screenshots shown above
 ├── render.yaml          # Optional deployment blueprint
 ├── run.ps1 / run.bat
 ├── Dockerfile
@@ -264,7 +273,7 @@ This repo includes [`render.yaml`](render.yaml), so **New → Blueprint → Impo
 | Start Command | `uvicorn support_app.main:app --host 0.0.0.0 --port $PORT` |
 | Env Vars | `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, `BRAND_NAME`, `SUPPORT_EMAIL` |
 
-After deployment, add the live URL to the header of [`linkedin-post.md`](linkedin-post.md) before posting.
+Once you host a copy, replace the local URLs in [Quick start](#quick-start) with your live URL.
 
 ---
 
@@ -299,6 +308,6 @@ python scripts/evaluate.py
 <div align="center">
 
 Built as a portfolio project for custom AI/automation work.
-**Questions or a client idea? Open an issue or reach out via LinkedIn.**
+**Questions or a client idea? Open an issue in this repository.**
 
 </div>
