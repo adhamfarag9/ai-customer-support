@@ -1,21 +1,37 @@
-# Ready-to-post LinkedIn draft
+# LinkedIn post — service announcement
 
-I built a customer support agent that doesn't make things up.
+Tired of support bots that guess — or send every question to a human?
 
-Simple idea: instead of sending a generic reply, the agent reads the store's own documents, returns the answer **with the article and section it came from**, shows a confidence score, and — if the question is outside that knowledge — opens a ticket and routes it to the right team.
+I build **custom AI support agents** for businesses. Here's one I just finished end to end 👇
 
-What's inside:
-• English-first answers from 5 policy documents (Arabic still works as a fallback)
-• Confidence scoring + automatic routing to Shipping, Returns, Billing, Security, or General Support
-• Live CSAT, direct-resolution rate, and response-time dashboard
-• Runs with no API key; add a key and it switches to an LLM with the same citations
-• 14 test questions: 100% correct source, 100% correct answer/handoff decision
+📎 Swipe through the screenshots to see the whole system.
 
-The part I liked most: customising it for a new client only means replacing markdown files and two environment variables. I can ship one for a completely different industry in the same day.
+**What you're looking at:**
 
-Repo: https://github.com/adhamfarag9/ai-customer-support
-Live demo: link in the first comment once deployed
+1️⃣ **Chat UI** — every answer comes with the article + section it came from, a confidence score, and a feedback button.
+2️⃣ **Analytics** — resolution rate, CSAT, human handoffs and response time, live in one dashboard.
+3️⃣ **Knowledge Base** — drop in your markdown docs, click re-index, and the agent learns them. No retraining, no vendor lock-in.
+4️⃣ **Smart handoff** — when the answer isn't in the docs, it creates a ticket and routes it to Shipping, Returns, Billing, Security or General Support.
+5️⃣ **API-first** — clean FastAPI endpoints, Swagger docs included, ready to plug into a website or WhatsApp.
 
-If your support team keeps answering the same questions, comment below and I'll tell you which documents we should start with 👇
+**Why it's different:**
 
-#AI #CustomerSupport #RAG #FastAPI #Portfolio #Backend #Automation #LLM
+• Reads **your** documents, not generic model memory
+• Cites a source in every answer — no mystery replies
+• Refuses to guess when confidence is low
+• Runs with zero API key, then upgrades to an LLM when you add one
+• 14 evaluation questions: 100% correct source, 100% correct answer/handoff decision
+• 15 automated tests behind it
+
+**What I can build for you:**
+
+→ A support agent trained on your policies and FAQ
+→ An internal knowledge assistant for your team
+→ A lead-qualification and routing bot
+→ A custom analytics dashboard for support performance
+
+If your team keeps answering the same questions, comment **DOCS** and I'll tell you exactly which files we should start with.
+
+Sample build (code + docs): https://github.com/adhamfarag9/ai-customer-support
+
+#AI #Automation #CustomerSupport #RAG #LLM #FastAPI #Freelance #AIAgent #Chatbot #Portfolio #Backend
