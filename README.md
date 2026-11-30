@@ -54,9 +54,11 @@ Built as a portfolio piece that can be re-branded for a real client in under an 
 
 Captured from a **local demo run** on `127.0.0.1` — not from a hosted service.
 
-![Nova Store AI Support — banner](assets/screenshots/01-banner.png)
+![Nova Store AI Support — demo screenshot 1](assets/screenshots/Screenshot%202026-11-30%20013228.png)
 
-![Nova Store AI Support — full showcase](assets/screenshots/02-showcase.png)
+![Nova Store AI Support — demo screenshot 2](assets/screenshots/Screenshot%202026-11-30%20013235.png)
+
+![Nova Store AI Support — demo screenshot 3](assets/screenshots/Screenshot%202026-11-30%20013246.png)
 
 ---
 
