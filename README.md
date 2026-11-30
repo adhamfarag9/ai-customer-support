@@ -251,6 +251,8 @@ docker run -p 8000:8000 --env-file .env ai-customer-support
 
 ### Render
 
+This repo includes [`render.yaml`](render.yaml), so **New → Blueprint → Import repository** fills in everything below automatically. You only add `LLM_API_KEY` if you want generative mode.
+
 | Setting | Value |
 |---|---|
 | Build Command | `pip install -r requirements.txt` |
