@@ -10,7 +10,6 @@
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![PRs](https://img.shields.io/badge/PRs-welcome-orange)
 
-**Repository:** [adhamfarag9/ai-customer-support](https://github.com/adhamfarag9/ai-customer-support) · **API docs:** `/docs` · **LinkedIn post:** [`linkedin-post.md`](linkedin-post.md) · **Carousel plan:** [`linkedin-carousel.md`](linkedin-carousel.md)
 
 </div>
 
