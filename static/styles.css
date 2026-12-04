@@ -570,18 +570,41 @@ h1, h2, h3, h4, p { margin: 0; }
 .dot.teal { background: var(--teal); }
 .dot.gray { background: var(--line-strong); }
 
-.chart-grid-line { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
-.chart-axis-label { fill: var(--faint); font-size: 9.5px; font-family: var(--font); }
-.chart-value-label { fill: var(--muted); font-size: 9.5px; font-weight: 700; font-family: var(--font); }
+.chart-grid-line { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 5; }
+.chart-axis-label { fill: var(--muted); font-size: 11px; font-family: var(--font); font-weight: 500; }
+.chart-value-label { fill: var(--muted); font-size: 10.5px; font-weight: 700; font-family: var(--font); }
+.chart-dot { fill: var(--primary); stroke: var(--surface); stroke-width: 1.5; }
+.chart-foot {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line);
+}
+.chart-foot > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.chart-foot span { color: var(--muted); font-size: 10.5px; }
+.chart-foot strong { font-size: 14px; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.donut-flex { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.donut-svg { width: 132px; height: 132px; flex: none; }
-.donut-center-value { fill: var(--ink); font-size: 20px; font-weight: 800; font-family: var(--font); }
-.donut-center-label { fill: var(--muted); font-size: 8.5px; font-family: var(--font); letter-spacing: 0.08em; text-transform: uppercase; }
-.donut-legend { flex: 1; min-width: 120px; display: flex; flex-direction: column; gap: 8px; }
-.donut-item { display: flex; align-items: center; gap: 7px; font-size: 11px; }
-.donut-item span { flex: 1; color: var(--muted); }
-.donut-item strong { font-size: 11.5px; font-weight: 700; }
+.resolution { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.resolution-donut { display: grid; justify-items: center; gap: 5px; }
+.donut-svg { width: 140px; height: 140px; flex: none; }
+.donut-center-value { fill: var(--ink); font-size: 21px; font-weight: 800; font-family: var(--font); }
+.donut-center-label { fill: var(--muted); font-size: 9px; font-family: var(--font); letter-spacing: 0.09em; text-transform: uppercase; }
+.resolution-note { color: var(--muted); font-size: 11px; text-align: center; margin-top: -2px; }
+.resolution-legend { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.resolution-row {
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 10px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--line);
+}
+.resolution-row .dot { flex: none; }
+.resolution-row-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.resolution-row-copy strong { font-size: 14px; font-weight: 750; }
+.resolution-row-copy span { color: var(--muted); font-size: 10.5px; }
+.resolution-row > b { font-size: 12px; font-weight: 750; color: var(--ink-2); }
+.resolution-foot {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding-top: 9px; border-top: 1px dashed var(--line);
+  color: var(--muted); font-size: 11px;
+}
+.resolution-foot strong { color: var(--ink); font-size: 12px; }
 
 .bar-list { display: flex; flex-direction: column; gap: 11px; }
 .bar-item { display: grid; grid-template-columns: minmax(80px, 1fr) 2.2fr 34px; gap: 9px; align-items: center; }
@@ -980,15 +1003,58 @@ details.sources[open] summary { border-bottom: 1px solid var(--line); }
     transition: width 0.22s ease, flex-basis 0.22s ease, padding 0.22s ease;
   }
   .app-shell.sidebar-collapsed .sidebar {
-    width: 0;
-    flex-basis: 0;
+    width: 78px;
+    flex-basis: 78px;
+    padding-left: 10px;
+    padding-right: 10px;
+    overflow-x: hidden;
+  }
+  .app-shell.sidebar-collapsed .brand-row {
+    justify-content: center;
     padding-left: 0;
     padding-right: 0;
-    overflow: hidden;
   }
-  .app-shell.sidebar-collapsed .sidebar > * {
-    opacity: 0;
-    pointer-events: none;
+  .app-shell.sidebar-collapsed .brand-copy,
+  .app-shell.sidebar-collapsed .workspace-chip > div,
+  .app-shell.sidebar-collapsed .workspace-chip .chip-demo,
+  .app-shell.sidebar-collapsed .nav-label,
+  .app-shell.sidebar-collapsed .nav-item > span:not(.nav-badge):not(.nav-dot),
+  .app-shell.sidebar-collapsed .status-card,
+  .app-shell.sidebar-collapsed .sidebar-version {
+    display: none;
+  }
+  .app-shell.sidebar-collapsed .workspace-chip {
+    justify-content: center;
+    padding: 6px;
+  }
+  .app-shell.sidebar-collapsed .nav {
+    align-items: center;
+  }
+  .app-shell.sidebar-collapsed .nav-item {
+    width: 46px;
+    justify-content: center;
+    padding: 11px 0;
+  }
+  .app-shell.sidebar-collapsed .nav-item svg {
+    width: 19px;
+    height: 19px;
+    opacity: 1;
+  }
+  .app-shell.sidebar-collapsed .nav-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 15px;
+    height: 15px;
+    font-size: 9px;
+  }
+  .app-shell.sidebar-collapsed .nav-dot {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+  }
+  .app-shell.sidebar-collapsed .sidebar-bottom {
+    align-items: center;
   }
 }
 @media (max-width: 1180px) {

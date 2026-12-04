@@ -452,17 +452,24 @@ function renderDepartments(container, departments) {
   </div>`).join("")}</div>`;
 }
 
-function renderVolumeChart(container, daily, height = 226) {
+function renderVolumeChart(container, daily, height = 250) {
   if (!daily || !daily.length || daily.every((day) => !day.total)) {
+    container._volumeData = null;
     container.innerHTML = `<div class="chart-empty">No message activity in this period.</div>`;
     return;
   }
-  const W = 720;
+
+  const W = Math.max(300, Math.round(container.clientWidth || 680));
   const H = height;
-  const pad = { left: 34, right: 12, top: 18, bottom: 26 };
+  container._volumeData = { daily, height };
+  container._lastChartW = W;
+
+  const pad = { left: 44, right: 16, top: 18, bottom: 30 };
   const innerW = W - pad.left - pad.right;
   const innerH = H - pad.top - pad.bottom;
-  const max = Math.max(1, ...daily.map((day) => day.total));
+  const rawMax = Math.max(1, ...daily.map((day) => day.total));
+  const stepValue = Math.max(1, Math.ceil(rawMax / 4));
+  const max = stepValue * 4;
   const stepX = daily.length > 1 ? innerW / (daily.length - 1) : 0;
   const x = (index) => pad.left + (daily.length > 1 ? index * stepX : innerW / 2);
   const y = (value) => pad.top + innerH - (value / max) * innerH;
@@ -475,32 +482,61 @@ function renderVolumeChart(container, daily, height = 226) {
 
   let grid = "";
   for (let i = 0; i <= 4; i += 1) {
-    const value = Math.round((max / 4) * i);
-    const yPos = pad.top + innerH - (value / max) * innerH;
+    const value = stepValue * i;
+    const yPos = y(value);
     grid += `<line class="chart-grid-line" x1="${pad.left}" y1="${yPos}" x2="${W - pad.right}" y2="${yPos}"/>`;
-    grid += `<text class="chart-axis-label" x="${pad.left - 7}" y="${yPos + 3}" text-anchor="end">${value}</text>`;
+    grid += `<text class="chart-axis-label" x="${pad.left - 9}" y="${yPos + 4}" text-anchor="end">${value}</text>`;
   }
 
-  const labelStep = Math.max(1, Math.ceil(daily.length / 7));
+  // Keep date labels readable: space them by rendered width and avoid the last one colliding.
+  const labelGap = 56;
+  const labelIndices = new Set();
+  let lastLabelX = -Infinity;
+  for (let index = 0; index < daily.length; index += 1) {
+    const pos = x(index);
+    if (pos - lastLabelX >= labelGap) {
+      labelIndices.add(index);
+      lastLabelX = pos;
+    }
+  }
+  const lastIndex = daily.length - 1;
+  if (!labelIndices.has(lastIndex)) {
+    const previous = [...labelIndices].pop();
+    if (previous !== undefined && x(lastIndex) - x(previous) < labelGap) {
+      labelIndices.delete(previous);
+    }
+    labelIndices.add(lastIndex);
+  }
   const xLabels = daily.map((day, index) => {
-    if (index % labelStep !== 0 && index !== daily.length - 1) return "";
-    return `<text class="chart-axis-label" x="${x(index)}" y="${H - 7}" text-anchor="middle">${esc(day.label)}</text>`;
+    if (!labelIndices.has(index)) return "";
+    const anchor = index === 0 ? "start" : index === lastIndex ? "end" : "middle";
+    return `<text class="chart-axis-label" x="${x(index)}" y="${H - 9}" text-anchor="${anchor}">${esc(day.label)}</text>`;
   }).join("");
 
-  const dots = daily.map((day, index) => `<circle cx="${x(index)}" cy="${y(day.total)}" r="2.6" fill="var(--primary)" opacity="${day.total ? 1 : 0.35}"><title>${esc(day.date)} · ${day.total} messages · ${day.escalated} handoffs</title></circle>`).join("");
+  const dots = daily.map((day, index) => `<circle class="chart-dot" cx="${x(index)}" cy="${y(day.total)}" r="3.2"><title>${esc(day.date)} · ${day.total} messages · ${day.escalated} handoffs</title></circle>`).join("");
+  const totalMessages = daily.reduce((sum, day) => sum + day.total, 0);
+  const peak = daily.reduce((best, day) => (day.total > best.total ? day : best), daily[0]);
+  const average = Math.round(totalMessages / daily.length);
 
   container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily message volume chart">
-    <defs><linearGradient id="chartFill${seq}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.01"/>
-    </linearGradient></defs>
+    <defs>
+      <linearGradient id="chartFill${seq}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.26"/>
+        <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.02"/>
+      </linearGradient>
+    </defs>
     ${grid}
     <path d="${area}" fill="url(#chartFill${seq})"/>
-    <path d="${line}" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="${handoffLine}" fill="none" stroke="var(--amber)" stroke-width="1.7" stroke-dasharray="4 4" stroke-linecap="round"/>
+    <path d="${line}" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${handoffLine}" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round"/>
     ${dots}
     ${xLabels}
-  </svg>`;
+  </svg>
+  <div class="chart-foot">
+    <div><span>Total messages</span><strong>${fmtInt(totalMessages)}</strong></div>
+    <div><span>Daily average</span><strong>${fmtInt(average)}</strong></div>
+    <div><span>Busiest day</span><strong>${esc(peak.label)} · ${fmtInt(peak.total)}</strong></div>
+  </div>`;
 }
 
 function smoothPath(points) {
@@ -540,16 +576,28 @@ function donutSvg(segments, centerValue, centerLabel) {
 function renderResolutionDonut(container, analytics) {
   const total = analytics.answered + analytics.escalated;
   const contained = total ? (analytics.answered / total) * 100 : 0;
-  container.innerHTML = `<div class="donut-flex">
-    ${donutSvg([
-      { label: "Answered", value: analytics.answered, color: "var(--green)" },
-      { label: "Handoff", value: analytics.escalated, color: "var(--amber)" },
-    ], total ? `${Math.round(contained)}%` : "—", "contained")}
-    <div class="donut-legend">
-      <div class="donut-item"><i class="dot green"></i><span>Answered</span><strong>${fmtInt(analytics.answered)}</strong></div>
-      <div class="donut-item"><i class="dot amber"></i><span>Handed off</span><strong>${fmtInt(analytics.escalated)}</strong></div>
-      <div class="donut-item"><i class="dot gray"></i><span>Total messages</span><strong>${fmtInt(analytics.total_messages)}</strong></div>
+  const pct = (value) => (total ? Math.round((value / total) * 100) : 0);
+  container.innerHTML = `<div class="resolution">
+    <div class="resolution-donut">
+      ${donutSvg([
+        { label: "Answered", value: analytics.answered, color: "var(--green)" },
+        { label: "Handoff", value: analytics.escalated, color: "var(--amber)" },
+      ], total ? `${Math.round(contained)}%` : "—", "contained")}
+      <p class="resolution-note">of messages answered automatically</p>
     </div>
+    <div class="resolution-legend">
+      <div class="resolution-row">
+        <i class="dot green"></i>
+        <div class="resolution-row-copy"><strong>${fmtInt(analytics.answered)}</strong><span>Answered automatically</span></div>
+        <b>${pct(analytics.answered)}%</b>
+      </div>
+      <div class="resolution-row">
+        <i class="dot amber"></i>
+        <div class="resolution-row-copy"><strong>${fmtInt(analytics.escalated)}</strong><span>Routed to a human</span></div>
+        <b>${pct(analytics.escalated)}%</b>
+      </div>
+    </div>
+    <div class="resolution-foot"><span>Total messages</span><strong>${fmtInt(analytics.total_messages)}</strong></div>
   </div>`;
 }
 
@@ -1538,6 +1586,23 @@ function bindEvents() {
     $("#sidebar")?.classList.remove("open");
     syncMenuButton();
   });
+
+  if ("ResizeObserver" in window) {
+    const chartObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const el = entry.target;
+        if (!el._volumeData) continue;
+        const width = Math.round(el.clientWidth);
+        if (width && width !== el._lastChartW) {
+          renderVolumeChart(el, el._volumeData.daily, el._volumeData.height);
+        }
+      }
+    });
+    ["#overview-chart", "#analytics-chart"].forEach((selector) => {
+      const el = $(selector);
+      if (el) chartObserver.observe(el);
+    });
+  }
 
   document.addEventListener("keydown", (event) => {
     const tag = document.activeElement?.tagName;

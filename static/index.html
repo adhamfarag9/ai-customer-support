@@ -69,34 +69,34 @@
 
       <nav class="nav" aria-label="Main navigation">
         <p class="nav-label">Workspace</p>
-        <button class="nav-item active" data-page="overview">
+        <button class="nav-item active" data-page="overview" title="Overview">
           <svg><use href="#i-grid"/></svg><span>Overview</span>
         </button>
-        <button class="nav-item" data-page="chat">
+        <button class="nav-item" data-page="chat" title="Live chat">
           <svg><use href="#i-chat"/></svg><span>Live chat</span>
           <span class="nav-dot" id="nav-chat-dot" hidden></span>
         </button>
 
         <p class="nav-label">Manage</p>
-        <button class="nav-item" data-page="conversations">
+        <button class="nav-item" data-page="conversations" title="Conversations">
           <svg><use href="#i-inbox"/></svg><span>Conversations</span>
         </button>
-        <button class="nav-item" data-page="tickets">
+        <button class="nav-item" data-page="tickets" title="Tickets">
           <svg><use href="#i-ticket"/></svg><span>Tickets</span>
           <span class="nav-badge" id="nav-ticket-count" hidden>0</span>
         </button>
-        <button class="nav-item" data-page="knowledge">
+        <button class="nav-item" data-page="knowledge" title="Knowledge">
           <svg><use href="#i-book"/></svg><span>Knowledge</span>
         </button>
 
         <p class="nav-label">Insights</p>
-        <button class="nav-item" data-page="analytics">
+        <button class="nav-item" data-page="analytics" title="Analytics">
           <svg><use href="#i-chart"/></svg><span>Analytics</span>
         </button>
       </nav>
 
       <div class="sidebar-bottom">
-        <button class="nav-item" data-page="settings">
+        <button class="nav-item" data-page="settings" title="Settings">
           <svg><use href="#i-settings"/></svg><span>Settings</span>
         </button>
         <div class="status-card">
@@ -171,7 +171,9 @@
               <div class="chart" id="overview-chart"></div>
             </section>
             <section class="card">
-              <div class="card-head"><h3>Resolution</h3></div>
+              <div class="card-head">
+                <div><h3>Resolution</h3><p>Answered automatically vs. handed to a human</p></div>
+              </div>
               <div id="overview-donut"></div>
             </section>
           </div>
@@ -399,7 +401,9 @@
               <div class="chart" id="analytics-chart"></div>
             </section>
             <section class="card">
-              <div class="card-head"><h3>Containment</h3></div>
+              <div class="card-head">
+                <div><h3>Containment</h3><p>Answered automatically vs. handed to a human</p></div>
+              </div>
               <div id="analytics-donut"></div>
             </section>
           </div>
