@@ -41,6 +41,41 @@ def department_for(message: str) -> str:
     return "General Support"
 
 
+FOLLOW_UPS: dict[str, tuple[str, ...]] = {
+    "returns-and-refunds": (
+        "How do I start a return?",
+        "When will I receive my refund?",
+        "Which items are excluded from returns?",
+    ),
+    "shipping-and-delivery": (
+        "How do I track my order?",
+        "What are the delivery times?",
+        "Can I change my delivery address?",
+    ),
+    "pricing-and-plans": (
+        "How do I change my plan?",
+        "How do I cancel my subscription?",
+        "Where can I find my invoices?",
+    ),
+    "account-and-security": (
+        "How do I reset my password?",
+        "How do I enable two-factor authentication?",
+        "How do I delete my account?",
+    ),
+    "troubleshooting": (
+        "My payment will not go through",
+        "My coupon is not being applied",
+        "The app keeps freezing",
+    ),
+}
+
+DEFAULT_FOLLOW_UPS = (
+    "How long do returns take?",
+    "When will my order arrive?",
+    "How do I reset my password?",
+)
+
+
 def _sources(results: list[SearchResult]) -> list[dict[str, str]]:
     return [
         {
@@ -51,6 +86,12 @@ def _sources(results: list[SearchResult]) -> list[dict[str, str]]:
         }
         for result in results
     ]
+
+
+def follow_up_questions(results: list[SearchResult], answered: bool) -> list[str]:
+    if not answered or not results:
+        return list(DEFAULT_FOLLOW_UPS)
+    return list(FOLLOW_UPS.get(results[0].chunk.doc, DEFAULT_FOLLOW_UPS))[:3]
 
 
 def _extractive_answer(message: str, results: list[SearchResult]) -> str:
@@ -145,7 +186,9 @@ class SupportEngine:
             action = "answer"
         else:
             action = "escalate"
-            ticket_id = self.store.create_ticket(message, department, confidence, sources)
+            ticket_id = self.store.create_ticket(
+                message, department, confidence, sources, session_id=session
+            )
             answer = (
                 f"I couldn't find a reliable answer in {config.BRAND_NAME}'s knowledge base "
                 f"for that. I've routed your request to the {department} team and you'll "
@@ -161,11 +204,21 @@ class SupportEngine:
                 "message_id": message_id,
                 "session_id": session,
                 "message": message,
+                "answer": answer,
                 "action": action,
                 "confidence": confidence,
                 "latency_ms": latency_ms,
                 "mode": mode,
-                "sources": [source["doc"] for source in sources],
+                "department": department,
+                "ticket_id": ticket_id,
+                "sources": [
+                    {
+                        "doc": source["doc"],
+                        "title": source["title"],
+                        "section": source["section"],
+                    }
+                    for source in sources
+                ],
                 "at": datetime.now().isoformat(timespec="seconds"),
             }
         )
@@ -181,4 +234,5 @@ class SupportEngine:
             "department": department if action == "escalate" else None,
             "mode": mode,
             "latency_ms": latency_ms,
+            "suggestions": follow_up_questions(results, action == "answer"),
         }

@@ -107,7 +107,50 @@ def summarize_knowledge(chunks: list[Chunk]) -> dict:
     for chunk in chunks:
         entry = docs.setdefault(
             chunk.doc,
-            {"doc": chunk.doc, "title": chunk.title, "keywords": chunk.keywords, "chunks": 0},
+            {
+                "doc": chunk.doc,
+                "title": chunk.title,
+                "keywords": chunk.keywords,
+                "chunks": 0,
+                "sections": [],
+            },
         )
         entry["chunks"] += 1
-    return {"documents": list(docs.values()), "total_chunks": len(chunks)}
+        if chunk.section not in entry["sections"]:
+            entry["sections"].append(chunk.section)
+    return {
+        "documents": list(docs.values()),
+        "total_documents": len(docs),
+        "total_chunks": len(chunks),
+        "total_sections": sum(len(doc["sections"]) for doc in docs.values()),
+    }
+
+
+def document_detail(chunks: list[Chunk], doc: str) -> dict | None:
+    """Reconstruct one article as ordered sections for the knowledge browser."""
+    entries = [chunk for chunk in chunks if chunk.doc == doc]
+    if not entries:
+        return None
+    sections: list[dict] = []
+    seen: dict[str, dict] = {}
+    for chunk in entries:
+        section = seen.get(chunk.section)
+        if section is None:
+            section = {
+                "title": chunk.section,
+                "text": chunk.text,
+                "chunks": 1,
+            }
+            seen[chunk.section] = section
+            sections.append(section)
+        else:
+            section["text"] += "\n" + chunk.text
+            section["chunks"] += 1
+    first = entries[0]
+    return {
+        "doc": doc,
+        "title": first.title,
+        "keywords": first.keywords,
+        "sections": sections,
+        "chunks": len(entries),
+    }

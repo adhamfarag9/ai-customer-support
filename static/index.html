@@ -3,97 +3,466 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Customer Support | Nova Store</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' font-family='Arial' font-size='34' font-weight='700' fill='white'%3EN%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Nova Desk — grounded AI customer support with citations, human handoff, tickets and analytics.">
+  <meta name="theme-color" content="#0d1424">
+  <title>Nova Desk · AI Customer Support</title>
+  <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="shell">
-    <aside class="sidebar">
-      <div class="brand">
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8 11h8M8 15h5"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 13h4l2 3h4l2-3h4"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 0 0-6V6H3z"/><path d="M13 8v2M13 14v2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z"/><path d="M7 11l4-8a2.4 2.4 0 0 1 2 2.4V9h5.3a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17 20H7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M17 13V4h3a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1z"/><path d="M17 13l-4 8a2.4 2.4 0 0 1-2-2.4V15H5.7a2 2 0 0 1-2-2.3l1.2-7A2 2 0 0 1 7 4h10"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.2 6.1L20 11l-5.8 1.9L12 19l-2.2-6.1L4 11l5.8-1.9Z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 21h20Z"/><path d="M12 9v5M12 17.5v.5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 7V3M8 12h.01M16 12h.01M9 16h6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
         <div class="brand-mark">N</div>
+        <div class="brand-copy">
+          <strong>Nova Desk</strong>
+          <span>AI support workspace</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation">
+          <svg><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="workspace-chip">
+        <span class="workspace-avatar">NS</span>
         <div>
           <strong>Nova Store</strong>
-          <span>Customer support system</span>
+          <span>Demo workspace</span>
         </div>
+        <span class="chip-demo">DEMO</span>
       </div>
 
-      <nav class="tabs" aria-label="Navigation">
-        <button class="tab active" data-tab="chat"><span>💬</span> Chat</button>
-        <button class="tab" data-tab="metrics"><span>📊</span> Analytics</button>
-        <button class="tab" data-tab="knowledge"><span>📚</span> Knowledge Base</button>
+      <nav class="nav" aria-label="Main navigation">
+        <p class="nav-label">Workspace</p>
+        <button class="nav-item active" data-page="overview">
+          <svg><use href="#i-grid"/></svg><span>Overview</span>
+        </button>
+        <button class="nav-item" data-page="chat">
+          <svg><use href="#i-chat"/></svg><span>Live chat</span>
+          <span class="nav-dot" id="nav-chat-dot" hidden></span>
+        </button>
+
+        <p class="nav-label">Manage</p>
+        <button class="nav-item" data-page="conversations">
+          <svg><use href="#i-inbox"/></svg><span>Conversations</span>
+        </button>
+        <button class="nav-item" data-page="tickets">
+          <svg><use href="#i-ticket"/></svg><span>Tickets</span>
+          <span class="nav-badge" id="nav-ticket-count" hidden>0</span>
+        </button>
+        <button class="nav-item" data-page="knowledge">
+          <svg><use href="#i-book"/></svg><span>Knowledge</span>
+        </button>
+
+        <p class="nav-label">Insights</p>
+        <button class="nav-item" data-page="analytics">
+          <svg><use href="#i-chart"/></svg><span>Analytics</span>
+        </button>
       </nav>
 
-      <div class="side-card">
-        <div class="side-card-title"><span class="dot" id="status-dot"></span> System status</div>
-        <p id="mode-label">Checking…</p>
-        <small>Every answer links to a source from the knowledge base. If no reliable answer is found, the request is routed to a human.</small>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-page="settings">
+          <svg><use href="#i-settings"/></svg><span>Settings</span>
+        </button>
+        <div class="status-card">
+          <div class="status-line">
+            <span class="status-dot" id="status-dot"></span>
+            <strong id="status-label">Connecting…</strong>
+          </div>
+          <p id="status-detail">Checking the local workspace</p>
+          <a href="/docs" target="_blank" rel="noopener" class="status-link">
+            API reference <svg><use href="#i-external"/></svg>
+          </a>
+        </div>
+        <p class="sidebar-version">Nova Desk v2.0 · local demo</p>
       </div>
-
-      <div class="side-foot">AI Customer Support · v1.0</div>
     </aside>
 
-    <main class="main">
-      <section class="view active" id="view-chat">
-        <header class="view-head">
-          <div>
-            <h1>AI Customer Support Agent</h1>
-            <p>Ask about returns, shipping, pricing, or account security.</p>
-          </div>
-          <span class="pill" id="health-pill">Loading…</span>
-        </header>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
 
-        <div class="chat-card">
-          <div class="messages" id="messages">
-            <div class="welcome">
-              <div class="welcome-icon">👋</div>
-              <h2>Hi there!</h2>
-              <p>I'm the Nova Store assistant. I answer from our official documents, show you the source, and hand you over to a human when needed.</p>
+    <div class="content">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+        <div class="topbar-title">
+          <span id="page-crumb">Workspace</span>
+          <h1 id="page-title">Overview</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge badge-demo" id="topbar-demo" hidden>Demo data</span>
+          <button class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+            <svg><use href="#i-moon"/></svg>
+          </button>
+          <a class="btn btn-ghost hide-sm" href="/docs" target="_blank" rel="noopener">
+            <svg><use href="#i-book"/></svg> API docs
+          </a>
+          <button class="btn btn-primary" id="new-chat-btn">
+            <svg><use href="#i-plus"/></svg> New conversation
+          </button>
+          <div class="owner-chip" title="Workspace owner">AF</div>
+        </div>
+      </header>
+
+      <main class="main">
+        <!-- ============================ OVERVIEW ============================ -->
+        <section class="page active" id="page-overview">
+          <div class="page-head">
+            <div>
+              <h2 id="overview-greeting">Good morning, Adham</h2>
+              <p id="overview-sub">Here is how your support workspace is performing.</p>
+            </div>
+            <div class="segmented" id="overview-range" role="group" aria-label="Date range">
+              <button data-days="7">7d</button>
+              <button data-days="14" class="active">14d</button>
+              <button data-days="30">30d</button>
             </div>
           </div>
 
-          <div class="chips" id="chips"></div>
+          <div class="kpi-grid" id="overview-kpis"></div>
 
-          <form class="composer" id="composer">
-            <textarea id="input" rows="1" placeholder="Type your question…" aria-label="Customer message"></textarea>
-            <button type="submit" id="send">Send <span>↵</span></button>
-          </form>
-        </div>
-      </section>
-
-      <section class="view" id="view-metrics">
-        <header class="view-head">
-          <div>
-            <h1>Analytics</h1>
-            <p>Live numbers from conversations and ratings in this session.</p>
+          <div class="grid grid-2-1">
+            <section class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h3>Conversation volume</h3>
+                  <p>Messages handled by the assistant over time</p>
+                </div>
+                <div class="legend">
+                  <span><i class="dot indigo"></i> Messages</span>
+                  <span><i class="dot amber"></i> Handoffs</span>
+                </div>
+              </div>
+              <div class="chart" id="overview-chart"></div>
+            </section>
+            <section class="card">
+              <div class="card-head"><h3>Resolution</h3></div>
+              <div id="overview-donut"></div>
+            </section>
           </div>
-          <button class="ghost-btn" id="refresh-metrics">Refresh ↻</button>
-        </header>
-        <div class="stat-grid" id="stat-grid"></div>
-        <div class="panel">
-          <h3>Conversation breakdown</h3>
-          <div id="bar-chart" class="bar-chart"></div>
-        </div>
-        <div class="panel">
-          <h3>Recent conversations</h3>
-          <div class="table-wrap" id="recent-table"></div>
-        </div>
-      </section>
 
-      <section class="view" id="view-knowledge">
-        <header class="view-head">
-          <div>
-            <h1>Knowledge Base</h1>
-            <p>Documents the agent retrieves from. Add a markdown file and re-index.</p>
+          <div class="grid grid-2">
+            <section class="card">
+              <div class="card-head">
+                <div><h3>Top questions</h3><p>Most frequent customer intents</p></div>
+                <button class="link-btn" data-goto="analytics">Analytics <svg><use href="#i-arrow"/></svg></button>
+              </div>
+              <div id="overview-questions" class="rank-list"></div>
+            </section>
+            <section class="card">
+              <div class="card-head">
+                <div><h3>Team workload</h3><p>Routing by department</p></div>
+              </div>
+              <div id="overview-departments"></div>
+            </section>
           </div>
-          <button class="ghost-btn" id="reload-knowledge">Re-index ↻</button>
-        </header>
-        <div class="doc-grid" id="doc-grid"></div>
-      </section>
-    </main>
+
+          <section class="card table-card">
+            <div class="card-head">
+              <div><h3>Recent conversations</h3><p>Latest customer sessions</p></div>
+              <button class="link-btn" data-goto="conversations">View all <svg><use href="#i-arrow"/></svg></button>
+            </div>
+            <div id="overview-recent"></div>
+          </section>
+        </section>
+
+        <!-- ============================ CHAT ============================ -->
+        <section class="page" id="page-chat">
+          <div class="chat-layout">
+            <section class="chat-panel">
+              <header class="chat-head">
+                <div class="bot-avatar"><svg><use href="#i-spark"/></svg></div>
+                <div class="chat-head-copy">
+                  <strong>Nova Assistant</strong>
+                  <span><i class="live-dot"></i> Online · grounded in 5 articles</span>
+                </div>
+                <div class="chat-head-actions">
+                  <span class="badge" id="chat-mode-badge">Connecting…</span>
+                  <button class="icon-btn" id="reset-chat" title="Start a new conversation" aria-label="Start a new conversation">
+                    <svg><use href="#i-refresh"/></svg>
+                  </button>
+                </div>
+              </header>
+
+              <div class="messages" id="messages" aria-live="polite"></div>
+
+              <div class="chips" id="chips"></div>
+
+              <form class="composer" id="composer">
+                <textarea id="input" rows="1" placeholder="Ask about returns, shipping, billing or your account…" aria-label="Customer message"></textarea>
+                <div class="composer-foot">
+                  <span class="composer-hint">Enter to send · Shift+Enter for a new line</span>
+                  <button type="submit" class="send-btn" id="send" aria-label="Send message">
+                    <svg><use href="#i-send"/></svg>
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <aside class="chat-aside">
+              <section class="card">
+                <div class="card-head">
+                  <h3>Session</h3>
+                  <span class="badge badge-neutral" id="session-status">New</span>
+                </div>
+                <dl class="session-facts" id="session-facts">
+                  <div><dt>Session</dt><dd id="session-id">—</dd></div>
+                  <div><dt>Messages</dt><dd id="session-count">0</dd></div>
+                  <div><dt>Avg. confidence</dt><dd id="session-confidence">—</dd></div>
+                  <div><dt>Started</dt><dd id="session-started">—</dd></div>
+                </dl>
+              </section>
+
+              <section class="card">
+                <h3>Why trust the answers</h3>
+                <ol class="steps">
+                  <li><span>1</span><p><strong>Retrieve</strong> the closest passages from your own articles.</p></li>
+                  <li><span>2</span><p><strong>Score</strong> confidence from match quality and coverage.</p></li>
+                  <li><span>3</span><p><strong>Answer or hand off</strong> to a human when evidence is weak.</p></li>
+                </ol>
+                <div class="note">
+                  <svg><use href="#i-shield"/></svg>
+                  <p>Answers never invent policy details. Every reply links to the source it used.</p>
+                </div>
+              </section>
+
+              <section class="card chat-aside-links">
+                <h3>Jump to</h3>
+                <button class="link-row" data-goto="knowledge"><span><svg><use href="#i-book"/></svg> Knowledge base</span><svg><use href="#i-arrow"/></svg></button>
+                <button class="link-row" data-goto="tickets"><span><svg><use href="#i-ticket"/></svg> Open tickets</span><svg><use href="#i-arrow"/></svg></button>
+                <button class="link-row" data-goto="analytics"><span><svg><use href="#i-chart"/></svg> Analytics</span><svg><use href="#i-arrow"/></svg></button>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ============================ CONVERSATIONS ============================ -->
+        <section class="page" id="page-conversations">
+          <div class="page-head">
+            <div>
+              <h2>Conversations</h2>
+              <p>Every session, with the sources and confidence behind each reply.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-ghost" id="export-conversations">
+                <svg><use href="#i-download"/></svg> Export CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-field">
+              <svg><use href="#i-search"/></svg>
+              <input type="search" id="conversation-search" placeholder="Search conversations…" aria-label="Search conversations">
+            </div>
+            <div class="segmented" id="conversation-filter" role="group" aria-label="Filter conversations">
+              <button data-status="" class="active">All</button>
+              <button data-status="resolved">Answered</button>
+              <button data-status="handoff">Handoff</button>
+            </div>
+          </div>
+
+          <section class="card table-card">
+            <div id="conversations-table"></div>
+          </section>
+        </section>
+
+        <!-- ============================ TICKETS ============================ -->
+        <section class="page" id="page-tickets">
+          <div class="page-head">
+            <div>
+              <h2>Tickets</h2>
+              <p>Human handoffs created when the assistant is not confident enough to answer.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-ghost" id="export-tickets">
+                <svg><use href="#i-download"/></svg> Export CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid kpi-grid-4" id="ticket-kpis"></div>
+
+          <div class="toolbar">
+            <div class="segmented" id="ticket-filter" role="group" aria-label="Filter tickets">
+              <button data-status="" class="active">All</button>
+              <button data-status="open">Open</button>
+              <button data-status="in_progress">In progress</button>
+              <button data-status="resolved">Resolved</button>
+            </div>
+            <div class="toolbar-right">
+              <div class="search-field">
+                <svg><use href="#i-search"/></svg>
+                <input type="search" id="ticket-search" placeholder="Search tickets…" aria-label="Search tickets">
+              </div>
+              <select id="ticket-department" class="select" aria-label="Filter by department">
+                <option value="">All departments</option>
+              </select>
+            </div>
+          </div>
+
+          <section class="card table-card">
+            <div id="tickets-table"></div>
+          </section>
+        </section>
+
+        <!-- ============================ KNOWLEDGE ============================ -->
+        <section class="page" id="page-knowledge">
+          <div class="page-head">
+            <div>
+              <h2>Knowledge base</h2>
+              <p>The markdown articles the assistant retrieves from. Edit a file, then re-index.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-ghost" id="reload-knowledge">
+                <svg><use href="#i-refresh"/></svg> Re-index
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid kpi-grid-4" id="knowledge-kpis"></div>
+
+          <div class="toolbar">
+            <div class="search-field grow">
+              <svg><use href="#i-search"/></svg>
+              <input type="search" id="knowledge-search" placeholder="Search articles, sections or keywords…" aria-label="Search knowledge base">
+            </div>
+            <span class="toolbar-note" id="knowledge-note">Indexed in memory with BM25</span>
+          </div>
+
+          <div class="doc-grid" id="doc-grid"></div>
+        </section>
+
+        <!-- ============================ ANALYTICS ============================ -->
+        <section class="page" id="page-analytics">
+          <div class="page-head">
+            <div>
+              <h2>Analytics</h2>
+              <p>Resolution, satisfaction and containment for the selected window.</p>
+            </div>
+            <div class="page-actions">
+              <div class="segmented" id="analytics-range" role="group" aria-label="Analytics range">
+                <button data-days="7">7d</button>
+                <button data-days="14" class="active">14d</button>
+                <button data-days="30">30d</button>
+                <button data-days="90">90d</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="analytics-kpis"></div>
+
+          <div class="grid grid-2-1">
+            <section class="card chart-card">
+              <div class="card-head">
+                <div><h3>Message volume</h3><p id="analytics-window">Last 14 days</p></div>
+                <div class="legend">
+                  <span><i class="dot indigo"></i> Messages</span>
+                  <span><i class="dot amber"></i> Handoffs</span>
+                </div>
+              </div>
+              <div class="chart" id="analytics-chart"></div>
+            </section>
+            <section class="card">
+              <div class="card-head"><h3>Containment</h3></div>
+              <div id="analytics-donut"></div>
+            </section>
+          </div>
+
+          <div class="grid grid-3">
+            <section class="card">
+              <div class="card-head"><h3>Confidence distribution</h3></div>
+              <div id="analytics-confidence" class="mini-chart"></div>
+            </section>
+            <section class="card">
+              <div class="card-head"><h3>Customer satisfaction</h3></div>
+              <div id="analytics-csat"></div>
+            </section>
+            <section class="card">
+              <div class="card-head"><h3>Departments</h3></div>
+              <div id="analytics-departments"></div>
+            </section>
+          </div>
+
+          <section class="card table-card">
+            <div class="card-head">
+              <div><h3>Top questions</h3><p>Grouped by exact customer wording</p></div>
+              <button class="btn btn-ghost btn-sm" id="export-conversations-2">
+                <svg><use href="#i-download"/></svg> Export
+              </button>
+            </div>
+            <div id="analytics-questions"></div>
+          </section>
+        </section>
+
+        <!-- ============================ SETTINGS ============================ -->
+        <section class="page" id="page-settings">
+          <div class="page-head">
+            <div>
+              <h2>Settings</h2>
+              <p>Workspace configuration, engine status and demo data controls.</p>
+            </div>
+          </div>
+          <div id="settings-content" class="settings-grid"></div>
+        </section>
+      </main>
+    </div>
   </div>
 
-  <div class="toast" id="toast" role="status"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-head">
+        <div>
+          <h3 id="modal-title">Details</h3>
+          <p id="modal-subtitle"></p>
+        </div>
+        <button class="icon-btn" data-close-modal aria-label="Close dialog">
+          <svg><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+      <footer class="modal-foot" id="modal-foot" hidden></footer>
+    </div>
+  </div>
+
   <script src="/app.js"></script>
 </body>
 </html>

@@ -61,3 +61,78 @@ def test_knowledge_endpoints(client):
     assert knowledge["total_chunks"] > 5
     reloaded = client.post("/api/knowledge/reload").json()
     assert reloaded["reloaded"] is True
+
+
+def test_conversation_history_and_analytics(client):
+    for message in ("How long can I return an item?", "How do I track my order?"):
+        client.post("/api/chat", json={"message": message, "session_id": "session-1"})
+
+    conversations = client.get("/api/conversations").json()
+    assert len(conversations) == 1
+    assert conversations[0]["session_id"] == "session-1"
+    assert conversations[0]["message_count"] == 2
+
+    detail = client.get("/api/conversations/session-1").json()
+    assert len(detail["messages"]) == 2
+    assert detail["messages"][0]["answer"]
+    assert client.get("/api/conversations/missing").status_code == 404
+
+    analytics = client.get("/api/analytics?days=14").json()
+    assert analytics["total_conversations"] == 1
+    assert analytics["total_messages"] == 2
+    assert len(analytics["daily"]) == 14
+    assert analytics["departments"]
+
+
+def test_ticket_status_update_and_csv_export(client):
+    chat = client.post("/api/chat", json={"message": "What is the capital of France?"}).json()
+    ticket_id = chat["ticket_id"]
+    assert ticket_id
+
+    updated = client.patch(f"/api/tickets/{ticket_id}", json={"status": "resolved"}).json()
+    assert updated["status"] == "resolved"
+    assert client.patch("/api/tickets/missing", json={"status": "open"}).status_code == 404
+
+    export = client.get("/api/export?kind=tickets")
+    assert export.status_code == 200
+    assert "text/csv" in export.headers["content-type"]
+    assert ticket_id in export.text
+    assert "attachment" in export.headers["content-disposition"]
+
+    conversations = client.get("/api/export?kind=conversations")
+    assert conversations.status_code == 200
+
+
+def test_chat_returns_follow_up_suggestions(client):
+    data = client.post("/api/chat", json={"message": "How do I reset my password?"}).json()
+    assert data["action"] == "answer"
+    assert len(data["suggestions"]) == 3
+
+
+def test_settings_exposes_safe_configuration(client):
+    data = client.get("/api/settings").json()
+    assert data["brand"] == "Nova Store"
+    assert data["retrieval"]["documents"] >= 5
+    assert "llm" in data
+    assert "ticket_statuses" in data
+
+
+def test_knowledge_document_detail(client):
+    data = client.get("/api/knowledge/returns-and-refunds").json()
+    assert data["title"] == "Returns and Refunds Policy"
+    assert data["sections"]
+    assert client.get("/api/knowledge/missing").status_code == 404
+
+
+def test_demo_seed_and_reset(client):
+    seeded = client.post("/api/demo/seed?days=14").json()
+    assert seeded["ok"] is True
+    assert seeded["conversations"] > 0
+    assert seeded["tickets"] > 0
+
+    analytics = client.get("/api/analytics?days=14").json()
+    assert analytics["total_messages"] > 0
+
+    reset = client.post("/api/demo/reset").json()
+    assert reset["ok"] is True
+    assert client.get("/api/conversations").json() == []

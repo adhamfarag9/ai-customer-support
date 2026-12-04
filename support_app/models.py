@@ -30,6 +30,7 @@ class ChatResponse(BaseModel):
     department: str | None = None
     mode: str
     latency_ms: int
+    suggestions: list[str] = []
 
 
 class FeedbackRequest(BaseModel):
@@ -41,3 +42,7 @@ class FeedbackRequest(BaseModel):
 class FeedbackResponse(BaseModel):
     ok: bool
     message: str
+
+
+class TicketUpdate(BaseModel):
+    status: Literal["open", "in_progress", "resolved"]

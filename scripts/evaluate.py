@@ -10,6 +10,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 from support_app import config
 from support_app.engine import SupportEngine
 from support_app.knowledge import load_chunks
@@ -48,7 +51,7 @@ async def main() -> None:
     action_accuracy = round(sum(r["action_hit"] for r in rows) / len(rows) * 100, 1)
 
     for row in rows:
-        mark = "✓" if row["doc_hit"] and row["action_hit"] else "✗"
+        mark = "PASS" if row["doc_hit"] and row["action_hit"] else "FAIL"
         print(
             f"{mark} {row['query'][:48]:<48} "
             f"doc={str(row['top_doc']):<24} "

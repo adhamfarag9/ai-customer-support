@@ -30,3 +30,8 @@ CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.42"))
 
 BRAND_NAME = os.getenv("BRAND_NAME", "Nova Store")
 SUPPORT_EMAIL = os.getenv("SUPPORT_EMAIL", "support@novastore.example")
+
+APP_NAME = os.getenv("APP_NAME", "Nova Desk")
+APP_VERSION = "2.0.0"
+DEMO_MODE = os.getenv("DEMO_MODE", "true").lower() not in {"0", "false", "no"}
+ANALYTICS_DAYS = int(os.getenv("ANALYTICS_DAYS", "14"))
