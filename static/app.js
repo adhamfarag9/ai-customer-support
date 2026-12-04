@@ -231,11 +231,58 @@ function go(page, { push = true } = {}) {
   $("#page-title").textContent = PAGES[page].title;
   $("#page-crumb").textContent = PAGES[page].crumb;
   $("#sidebar")?.classList.remove("open");
+  syncMenuButton();
   if (push && location.hash !== `#${page}`) {
     history.replaceState(null, "", `#${page}`);
   }
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   if (PAGES[page].load) PAGES[page].load();
+}
+
+/* Sidebar: mobile drawer + desktop collapse. */
+const mobileNav = window.matchMedia("(max-width: 900px)");
+
+function sidebarCollapsed() {
+  return $(".app-shell")?.classList.contains("sidebar-collapsed") || false;
+}
+
+function syncMenuButton() {
+  const button = $("#menu-btn");
+  if (!button) return;
+  if (mobileNav.matches) {
+    const open = $("#sidebar")?.classList.contains("open") || false;
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  } else {
+    const collapsed = sidebarCollapsed();
+    button.setAttribute("aria-expanded", String(!collapsed));
+    button.setAttribute("aria-label", collapsed ? "Expand navigation" : "Collapse navigation");
+  }
+  button.title = button.getAttribute("aria-label");
+}
+
+function setSidebarCollapsed(collapsed, { persist = true } = {}) {
+  $(".app-shell")?.classList.toggle("sidebar-collapsed", collapsed);
+  if (persist) localStorage.setItem("nova-sidebar", collapsed ? "collapsed" : "expanded");
+  syncMenuButton();
+}
+
+function toggleSidebar() {
+  if (mobileNav.matches) {
+    $("#sidebar")?.classList.toggle("open");
+  } else {
+    setSidebarCollapsed(!sidebarCollapsed());
+  }
+  syncMenuButton();
+}
+
+function closeSidebar() {
+  if (mobileNav.matches) {
+    $("#sidebar")?.classList.remove("open");
+    syncMenuButton();
+  } else {
+    setSidebarCollapsed(true);
+  }
 }
 
 function setDemoBadge(health) {
@@ -1396,9 +1443,12 @@ function bindEvents() {
   $("#theme-toggle").addEventListener("click", () => {
     applyTheme(state.theme === "dark" ? "light" : "dark");
   });
-  $("#menu-btn").addEventListener("click", () => $("#sidebar").classList.add("open"));
-  $("#sidebar-close").addEventListener("click", () => $("#sidebar").classList.remove("open"));
-  $("#sidebar-scrim").addEventListener("click", () => $("#sidebar").classList.remove("open"));
+  $("#menu-btn").addEventListener("click", toggleSidebar);
+  $("#sidebar-close").addEventListener("click", closeSidebar);
+  $("#sidebar-scrim").addEventListener("click", () => {
+    $("#sidebar").classList.remove("open");
+    syncMenuButton();
+  });
   $("#new-chat-btn").addEventListener("click", newChat);
   $("#reset-chat").addEventListener("click", newChat);
 
@@ -1477,8 +1527,16 @@ function bindEvents() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       if (!$("#modal").hidden) closeModal();
-      else $("#sidebar").classList.remove("open");
+      else {
+        $("#sidebar").classList.remove("open");
+        syncMenuButton();
+      }
     }
+  });
+
+  mobileNav.addEventListener("change", () => {
+    $("#sidebar")?.classList.remove("open");
+    syncMenuButton();
   });
 
   document.addEventListener("keydown", (event) => {
@@ -1500,6 +1558,7 @@ function bindEvents() {
 
 async function init() {
   applyTheme(state.theme);
+  setSidebarCollapsed(localStorage.getItem("nova-sidebar") === "collapsed", { persist: false });
   bindEvents();
   const page = location.hash.replace("#", "") || "overview";
   go(page, { push: false });
