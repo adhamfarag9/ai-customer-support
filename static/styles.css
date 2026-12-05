@@ -571,8 +571,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .dot.gray { background: var(--line-strong); }
 
 .chart-grid-line { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 5; }
-.chart-axis-label { fill: var(--muted); font-size: 11px; font-family: var(--font); font-weight: 500; font-variant-numeric: tabular-nums; }
-.chart-value-label { fill: var(--muted); font-size: 10.5px; font-weight: 600; font-family: var(--font); font-variant-numeric: tabular-nums; }
+.chart-axis-label { fill: var(--muted); font-size: 10px; font-family: "Segoe UI Variable Text", "Segoe UI", "Inter", system-ui, sans-serif; font-weight: 400; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.chart-value-label { fill: var(--muted); font-size: 10px; font-weight: 500; font-family: "Segoe UI Variable Text", "Segoe UI", "Inter", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 .chart-dot { fill: var(--primary); stroke: var(--surface); stroke-width: 1.5; }
 .chart svg { cursor: crosshair; }
 .chart-guide { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 4; pointer-events: none; }
@@ -590,8 +590,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .resolution-donut { display: grid; justify-items: center; gap: 5px; }
 .donut-svg { width: 140px; height: 140px; flex: none; }
 .donut-svg circle[data-tip] { cursor: crosshair; }
-.donut-center-value { fill: var(--ink); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; font-family: var(--font); }
-.donut-center-label { fill: var(--muted); font-size: 9px; font-weight: 600; font-family: var(--font); letter-spacing: 0.1em; text-transform: uppercase; }
+.donut-center-value { fill: var(--ink); font-size: 20px; font-weight: 500; letter-spacing: 0; font-variant-numeric: tabular-nums; font-family: "Segoe UI Variable Display", "Segoe UI", "Inter", system-ui, sans-serif; }
+.donut-center-label { fill: var(--muted); font-size: 9px; font-weight: 500; font-family: "Segoe UI", "Inter", system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
 .resolution-note { color: var(--muted); font-size: 11px; text-align: center; margin-top: -2px; }
 .resolution-legend { width: 100%; display: flex; flex-direction: column; gap: 8px; }
 .resolution-row {
