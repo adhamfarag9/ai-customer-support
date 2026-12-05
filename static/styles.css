@@ -415,7 +415,7 @@ h1, h2, h3, h4, p { margin: 0; }
   display: flex; align-items: flex-start; justify-content: space-between;
   gap: 12px; margin-bottom: 14px;
 }
-.card-head h3 { font-size: 14px; font-weight: 720; letter-spacing: -0.01em; }
+.card-head h3 { font-size: 14px; font-weight: 650; letter-spacing: -0.01em; }
 .card-head p { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
 .table-card { padding: 18px 18px 8px; }
 
@@ -571,22 +571,27 @@ h1, h2, h3, h4, p { margin: 0; }
 .dot.gray { background: var(--line-strong); }
 
 .chart-grid-line { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 5; }
-.chart-axis-label { fill: var(--muted); font-size: 11px; font-family: var(--font); font-weight: 500; }
-.chart-value-label { fill: var(--muted); font-size: 10.5px; font-weight: 700; font-family: var(--font); }
+.chart-axis-label { fill: var(--muted); font-size: 11px; font-family: var(--font); font-weight: 500; font-variant-numeric: tabular-nums; }
+.chart-value-label { fill: var(--muted); font-size: 10.5px; font-weight: 600; font-family: var(--font); font-variant-numeric: tabular-nums; }
 .chart-dot { fill: var(--primary); stroke: var(--surface); stroke-width: 1.5; }
+.chart svg { cursor: crosshair; }
+.chart-guide { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 4; pointer-events: none; }
+.chart-focus { fill: var(--surface); stroke: var(--primary); stroke-width: 2.4; pointer-events: none; }
+.chart-focus.handoff { stroke: var(--amber); stroke-width: 2; }
 .chart-foot {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
   margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line);
 }
 .chart-foot > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.chart-foot span { color: var(--muted); font-size: 10.5px; }
-.chart-foot strong { font-size: 14px; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chart-foot span { color: var(--muted); font-size: 11px; letter-spacing: 0.01em; }
+.chart-foot strong { color: var(--ink); font-size: 14px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .resolution { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .resolution-donut { display: grid; justify-items: center; gap: 5px; }
 .donut-svg { width: 140px; height: 140px; flex: none; }
-.donut-center-value { fill: var(--ink); font-size: 21px; font-weight: 800; font-family: var(--font); }
-.donut-center-label { fill: var(--muted); font-size: 9px; font-family: var(--font); letter-spacing: 0.09em; text-transform: uppercase; }
+.donut-svg circle[data-tip] { cursor: crosshair; }
+.donut-center-value { fill: var(--ink); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; font-family: var(--font); }
+.donut-center-label { fill: var(--muted); font-size: 9px; font-weight: 600; font-family: var(--font); letter-spacing: 0.1em; text-transform: uppercase; }
 .resolution-note { color: var(--muted); font-size: 11px; text-align: center; margin-top: -2px; }
 .resolution-legend { width: 100%; display: flex; flex-direction: column; gap: 8px; }
 .resolution-row {
@@ -594,17 +599,18 @@ h1, h2, h3, h4, p { margin: 0; }
   padding: 7px 10px; border-radius: 10px;
   background: var(--surface-2); border: 1px solid var(--line);
 }
+.resolution-row:hover { background: var(--surface-3); }
 .resolution-row .dot { flex: none; }
 .resolution-row-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
-.resolution-row-copy strong { font-size: 14px; font-weight: 750; }
-.resolution-row-copy span { color: var(--muted); font-size: 10.5px; }
-.resolution-row > b { font-size: 12px; font-weight: 750; color: var(--ink-2); }
+.resolution-row-copy strong { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.resolution-row-copy span { color: var(--muted); font-size: 11px; }
+.resolution-row > b { font-size: 12px; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .resolution-foot {
   width: 100%; display: flex; align-items: center; justify-content: space-between;
   padding-top: 9px; border-top: 1px dashed var(--line);
   color: var(--muted); font-size: 11px;
 }
-.resolution-foot strong { color: var(--ink); font-size: 12px; }
+.resolution-foot strong { color: var(--ink); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .bar-list { display: flex; flex-direction: column; gap: 11px; }
 .bar-item { display: grid; grid-template-columns: minmax(80px, 1fr) 2.2fr 34px; gap: 9px; align-items: center; }
@@ -613,7 +619,22 @@ h1, h2, h3, h4, p { margin: 0; }
 .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--primary-2)); }
 .bar-fill.teal { background: linear-gradient(90deg, var(--teal), #2dd4bf); }
 .bar-fill.amber { background: linear-gradient(90deg, var(--amber), #fbbf24); }
-.bar-value { font-size: 10.5px; font-weight: 700; color: var(--muted); text-align: right; }
+.bar-value { font-size: 10.5px; font-weight: 600; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+.chart-tip {
+  position: fixed; z-index: 9999; pointer-events: none;
+  max-width: 250px; padding: 8px 11px; border-radius: 9px;
+  background: #111827; color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+  font-size: 12px; line-height: 1.4; font-variant-numeric: tabular-nums;
+}
+[data-theme="dark"] .chart-tip {
+  background: #1e293b; border-color: var(--line-strong);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+.chart-tip strong { display: block; font-weight: 600; letter-spacing: -0.005em; }
+.chart-tip span { display: block; color: #aebbd0; font-size: 11px; margin-top: 2px; }
 
 .rank-list { display: flex; flex-direction: column; }
 .rank-item {
@@ -639,11 +660,12 @@ h1, h2, h3, h4, p { margin: 0; }
 .hist { display: flex; align-items: flex-end; gap: 7px; height: 112px; }
 .hist-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
 .hist-bar { width: 100%; max-width: 34px; border-radius: 5px 5px 2px 2px; background: var(--primary-soft); position: relative; min-height: 3px; }
-.hist-bar span { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 9px; font-weight: 700; color: var(--muted); }
+.hist-bar span { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 9px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .hist-label { font-size: 8.5px; color: var(--faint); white-space: nowrap; }
+.hist-col { cursor: crosshair; }
 
 .gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 8px; }
-.gauge-value { font-size: 27px; font-weight: 800; letter-spacing: -0.03em; }
+.gauge-value { font-size: 27px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .gauge-label { color: var(--muted); font-size: 10.5px; }
 .gauge-note { color: var(--faint); font-size: 10px; margin-top: 2px; }
 

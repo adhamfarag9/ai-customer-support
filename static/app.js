@@ -336,8 +336,9 @@ async function loadHealth() {
 /* ------------------------------------------------------------
    Overview
    ------------------------------------------------------------ */
-function kpiCard({ label, value, sub, iconName = "chart", tone = "" }) {
-  return `<div class="kpi">
+function kpiCard({ label, value, sub, iconName = "chart", tone = "", tip = "", tipSub = "" }) {
+  const tipAttrs = tip ? ` data-tip="${esc(tip)}" data-tip-sub="${esc(tipSub)}"` : "";
+  return `<div class="kpi"${tipAttrs}>
     <div class="kpi-top"><span class="kpi-label">${esc(label)}</span><span class="kpi-icon ${tone}">${icon(iconName)}</span></div>
     <div class="kpi-value">${value}</div>
     <div class="kpi-sub">${sub}</div>
@@ -360,18 +361,22 @@ async function loadOverview() {
       kpiCard({
         label: "Conversations", value: fmtInt(analytics.total_conversations),
         sub: `${fmtInt(analytics.total_messages)} messages handled`, iconName: "inbox", tone: "teal",
+        tip: "Conversations", tipSub: `${fmtInt(analytics.total_conversations)} sessions · ${fmtInt(analytics.total_messages)} messages in the last ${analytics.period.days} days`,
       }),
       kpiCard({
         label: "Resolution rate", value: fmtPct(analytics.resolution_rate),
         sub: `<strong>${fmtInt(analytics.answered)}</strong> answered without a human`, iconName: "check", tone: "green",
+        tip: "Resolution rate", tipSub: `${fmtInt(analytics.answered)} of ${fmtInt(analytics.answered + analytics.escalated)} messages answered automatically`,
       }),
       kpiCard({
         label: "Human handoffs", value: fmtPct(analytics.escalation_rate),
         sub: `${fmtInt(analytics.escalated)} routed to a team`, iconName: "ticket", tone: "amber",
+        tip: "Human handoffs", tipSub: `${fmtInt(analytics.escalated)} messages routed to a team · ${fmtPct(analytics.escalation_rate)} of all messages`,
       }),
       kpiCard({
         label: "Customer satisfaction", value: analytics.feedback_count ? fmtPct(analytics.csat) : "—",
         sub: analytics.feedback_count ? `${analytics.feedback_count} ratings · ${analytics.avg_rating}/5 avg` : "No ratings yet", iconName: "spark", tone: "red",
+        tip: "Customer satisfaction", tipSub: analytics.feedback_count ? `${fmtInt(analytics.feedback_count)} ratings · ${analytics.avg_rating}/5 average` : "No ratings collected in this window",
       }),
     ].join("");
 
@@ -404,7 +409,7 @@ function renderRecentConversations(items) {
   }
   container.innerHTML = `<div class="table-wrap"><table class="data-table">
     <thead><tr><th scope="col">Conversation</th><th scope="col">Status</th><th scope="col">Messages</th><th scope="col">Confidence</th><th scope="col">Last activity</th><th scope="col" aria-label="Actions"></th></tr></thead>
-    <tbody>${items.map((item) => `<tr class="clickable" data-session="${esc(item.session_id)}">
+    <tbody>${items.map((item) => `<tr class="clickable" data-session="${esc(item.session_id)}" data-tip="${esc(item.title)}" data-tip-sub="${esc(`${fmtInt(item.message_count)} messages · ${Math.round((item.avg_confidence || 0) * 100)}% avg confidence · ${timeAgo(item.last_at)}`)}">
       <td><div class="cell-main"><div class="cell-avatar">${icon("user")}</div><div class="cell-copy"><strong>${esc(item.title)}</strong><span>${esc(item.preview || "No reply recorded")}</span></div></div></td>
       <td>${statusPill(item.status)}</td>
       <td class="cell-muted">${item.message_count}</td>
@@ -425,7 +430,7 @@ function renderRankList(container, items, { limit = 6, emptyText = "Nothing here
     container.innerHTML = `<p class="cell-muted">${esc(emptyText)}</p>`;
     return;
   }
-  container.innerHTML = items.slice(0, limit).map((item, index) => `<button class="rank-item" data-question="${esc(item.question)}">
+  container.innerHTML = items.slice(0, limit).map((item, index) => `<button class="rank-item" data-question="${esc(item.question)}" data-tip="${esc(item.question)}" data-tip-sub="${esc(`${fmtInt(item.count)} conversations · ${item.action === "escalate" ? "handoff" : "answered"} · ${Math.round((item.confidence || 0) * 100)}% avg confidence`)}">
     <span class="rank-index">${index + 1}</span>
     <span class="rank-copy"><strong>${esc(item.question)}</strong><span>${item.action === "escalate" ? "Handoff" : "Answered"} · ${Math.round((item.confidence || 0) * 100)}% confidence</span></span>
     <span class="rank-count">${fmtInt(item.count)}</span>
@@ -444,17 +449,111 @@ function renderDepartments(container, departments) {
     return;
   }
   const max = Math.max(1, ...departments.map((d) => d.count));
+  const total = departments.reduce((sum, item) => sum + item.count, 0);
   const tones = ["", "teal", "amber"];
-  container.innerHTML = `<div class="bar-list">${departments.slice(0, 6).map((item, index) => `<div class="bar-item">
+  container.innerHTML = `<div class="bar-list">${departments.slice(0, 6).map((item, index) => `<div class="bar-item" data-tip="${esc(item.name)}" data-tip-sub="${esc(`${fmtInt(item.count)} handoffs · ${total ? Math.round((item.count / total) * 100) : 0}% of total`)}">
     <span class="bar-label">${esc(item.name)}</span>
     <div class="bar-track"><div class="bar-fill ${tones[index % tones.length]}" style="width:${Math.max(4, (item.count / max) * 100)}%"></div></div>
     <span class="bar-value">${fmtInt(item.count)}</span>
   </div>`).join("")}</div>`;
 }
 
+/* Instant chart tooltip (no native title delay). */
+function ensureTip() {
+  let tip = document.getElementById("chart-tip");
+  if (!tip) {
+    tip = document.createElement("div");
+    tip.id = "chart-tip";
+    tip.className = "chart-tip";
+    tip.setAttribute("role", "tooltip");
+    tip.hidden = true;
+    document.body.appendChild(tip);
+  }
+  return tip;
+}
+
+function placeTip(tip, x, y) {
+  const margin = 12;
+  const rect = tip.getBoundingClientRect();
+  let left = x + margin;
+  let top = y - rect.height - margin;
+  if (left + rect.width > window.innerWidth - 8) left = x - rect.width - margin;
+  if (left < 8) left = Math.max(8, window.innerWidth - rect.width - 8);
+  if (top < 8) top = y + margin + 6;
+  tip.style.left = `${Math.round(Math.max(8, left))}px`;
+  tip.style.top = `${Math.round(Math.max(8, top))}px`;
+}
+
+function showTip(main, sub, x, y) {
+  const tip = ensureTip();
+  tip.innerHTML = `<strong>${esc(main)}</strong>${sub ? `<span>${esc(sub)}</span>` : ""}`;
+  tip.hidden = false;
+  placeTip(tip, x, y);
+}
+
+function hideTip() {
+  const tip = document.getElementById("chart-tip");
+  if (tip) tip.hidden = true;
+}
+
+/* Volume chart: nearest-point hover with a guide line, no native tooltip delay. */
+function volumePointAt(container, event) {
+  const geom = container._volumeGeom;
+  if (!geom || !geom.daily.length) return null;
+  const svg = container.querySelector("svg");
+  if (!svg) return null;
+  const rect = svg.getBoundingClientRect();
+  if (!rect.width) return null;
+  const renderedX = ((event.clientX - rect.left) / rect.width) * geom.W;
+  const rawIndex = geom.stepX ? (renderedX - geom.pad.left) / geom.stepX : 0;
+  const index = clamp(Math.round(rawIndex), 0, geom.daily.length - 1);
+  return { index, day: geom.daily[index], cx: geom.x(index), cy: geom.y(geom.daily[index].total) };
+}
+
+function moveVolumeHover(container, event) {
+  const point = volumePointAt(container, event);
+  if (!point) return;
+  const guide = container.querySelector(".chart-guide");
+  const focus = container.querySelector(".chart-focus.main");
+  const focusHandoff = container.querySelector(".chart-focus.handoff");
+  const handoffY = container._volumeGeom.y(point.day.escalated || 0);
+  if (guide) {
+    guide.setAttribute("x1", point.cx);
+    guide.setAttribute("x2", point.cx);
+    guide.style.opacity = "1";
+  }
+  if (focus) {
+    focus.setAttribute("cx", point.cx);
+    focus.setAttribute("cy", point.cy);
+    focus.style.opacity = "1";
+  }
+  if (focusHandoff) {
+    focusHandoff.setAttribute("cx", point.cx);
+    focusHandoff.setAttribute("cy", handoffY);
+    focusHandoff.style.opacity = "1";
+  }
+  const total = point.day.total || 0;
+  const handoffs = point.day.escalated || 0;
+  showTip(
+    `${point.day.label} · ${fmtInt(total)} messages`,
+    `${fmtInt(handoffs)} handoffs · ${fmtInt(Math.max(0, total - handoffs))} answered automatically`,
+    event.clientX,
+    event.clientY,
+  );
+}
+
+function leaveVolumeHover(container) {
+  container.querySelectorAll(".chart-guide, .chart-focus").forEach((node) => {
+    node.style.opacity = "0";
+  });
+  hideTip();
+}
+
 function renderVolumeChart(container, daily, height = 250) {
   if (!daily || !daily.length || daily.every((day) => !day.total)) {
     container._volumeData = null;
+    container._volumeGeom = null;
+    hideTip();
     container.innerHTML = `<div class="chart-empty">No message activity in this period.</div>`;
     return;
   }
@@ -513,10 +612,17 @@ function renderVolumeChart(container, daily, height = 250) {
     return `<text class="chart-axis-label" x="${x(index)}" y="${H - 9}" text-anchor="${anchor}">${esc(day.label)}</text>`;
   }).join("");
 
-  const dots = daily.map((day, index) => `<circle class="chart-dot" cx="${x(index)}" cy="${y(day.total)}" r="3.2"><title>${esc(day.date)} · ${day.total} messages · ${day.escalated} handoffs</title></circle>`).join("");
+  const dots = daily.map((day, index) => `<circle class="chart-dot" cx="${x(index)}" cy="${y(day.total)}" r="3.2"/>`).join("");
   const totalMessages = daily.reduce((sum, day) => sum + day.total, 0);
   const peak = daily.reduce((best, day) => (day.total > best.total ? day : best), daily[0]);
   const average = Math.round(totalMessages / daily.length);
+
+  container._volumeGeom = { daily, W, pad, stepX, innerH, x, y };
+  if (!container._volumeBound) {
+    container._volumeBound = true;
+    container.addEventListener("pointermove", (event) => moveVolumeHover(container, event));
+    container.addEventListener("pointerleave", () => leaveVolumeHover(container));
+  }
 
   container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily message volume chart">
     <defs>
@@ -529,7 +635,10 @@ function renderVolumeChart(container, daily, height = 250) {
     <path d="${area}" fill="url(#chartFill${seq})"/>
     <path d="${line}" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="${handoffLine}" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round"/>
+    <line class="chart-guide" x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${pad.top + innerH}" style="opacity:0"/>
     ${dots}
+    <circle class="chart-focus main" cx="0" cy="0" r="5" style="opacity:0"/>
+    <circle class="chart-focus handoff" cx="0" cy="0" r="3.6" style="opacity:0"/>
     ${xLabels}
   </svg>
   <div class="chart-foot">
@@ -559,9 +668,12 @@ function donutSvg(segments, centerValue, centerLabel) {
   let offset = 0;
   const rings = segments.filter((item) => item.value > 0).map((item) => {
     const length = total ? (item.value / total) * circumference : 0;
+    const share = total ? Math.round((item.value / total) * 100) : 0;
     const ring = `<circle cx="60" cy="60" r="${radius}" fill="none" stroke="${item.color}" stroke-width="13"
       stroke-dasharray="${length} ${circumference - length}" stroke-dashoffset="${-offset}"
-      transform="rotate(-90 60 60)" stroke-linecap="${segments.filter((s) => s.value > 0).length > 1 ? "butt" : "round"}"/>`;
+      transform="rotate(-90 60 60)" stroke-linecap="${segments.filter((s) => s.value > 0).length > 1 ? "butt" : "round"}"
+      data-tip="${esc(item.tip || item.label)}"
+      data-tip-sub="${esc(`${fmtInt(item.value)} messages · ${share}% of total`)}"/>`;
     offset += length;
     return ring;
   }).join("");
@@ -577,27 +689,29 @@ function renderResolutionDonut(container, analytics) {
   const total = analytics.answered + analytics.escalated;
   const contained = total ? (analytics.answered / total) * 100 : 0;
   const pct = (value) => (total ? Math.round((value / total) * 100) : 0);
+  const answeredShare = pct(analytics.answered);
+  const escalatedShare = pct(analytics.escalated);
   container.innerHTML = `<div class="resolution">
-    <div class="resolution-donut">
+    <div class="resolution-donut" data-tip="Containment rate" data-tip-sub="${esc(`${fmtInt(analytics.answered)} of ${fmtInt(total)} messages answered without a human`)}">
       ${donutSvg([
-        { label: "Answered", value: analytics.answered, color: "var(--green)" },
-        { label: "Handoff", value: analytics.escalated, color: "var(--amber)" },
+        { label: "Answered automatically", tip: "Answered automatically", value: analytics.answered, color: "var(--green)" },
+        { label: "Routed to a human", tip: "Routed to a human", value: analytics.escalated, color: "var(--amber)" },
       ], total ? `${Math.round(contained)}%` : "—", "contained")}
       <p class="resolution-note">of messages answered automatically</p>
     </div>
     <div class="resolution-legend">
-      <div class="resolution-row">
+      <div class="resolution-row" data-tip="Answered automatically" data-tip-sub="${esc(`${fmtInt(analytics.answered)} messages · ${answeredShare}% of all messages`)}">
         <i class="dot green"></i>
         <div class="resolution-row-copy"><strong>${fmtInt(analytics.answered)}</strong><span>Answered automatically</span></div>
-        <b>${pct(analytics.answered)}%</b>
+        <b>${answeredShare}%</b>
       </div>
-      <div class="resolution-row">
+      <div class="resolution-row" data-tip="Routed to a human" data-tip-sub="${esc(`${fmtInt(analytics.escalated)} messages · ${escalatedShare}% of all messages`)}">
         <i class="dot amber"></i>
         <div class="resolution-row-copy"><strong>${fmtInt(analytics.escalated)}</strong><span>Routed to a human</span></div>
-        <b>${pct(analytics.escalated)}%</b>
+        <b>${escalatedShare}%</b>
       </div>
     </div>
-    <div class="resolution-foot"><span>Total messages</span><strong>${fmtInt(analytics.total_messages)}</strong></div>
+    <div class="resolution-foot" data-tip="Total messages" data-tip-sub="${esc(`${fmtInt(analytics.total_messages)} messages in this window`)}"><span>Total messages</span><strong>${fmtInt(analytics.total_messages)}</strong></div>
   </div>`;
 }
 
@@ -848,7 +962,8 @@ function newChat() {
   $("#input").focus();
 }
 
-async function restoreSession() {
+async function restoreSession(hasStoredSession = true) {
+  if (!hasStoredSession) return;
   const stored = sessionStorage.getItem("nova-session");
   if (!stored) return;
   try {
@@ -1260,17 +1375,21 @@ function renderConfidenceHistogram(container, buckets) {
     return;
   }
   const max = Math.max(1, ...buckets.map((bucket) => bucket.count));
-  container.innerHTML = `<div class="hist">${buckets.map((bucket) => `<div class="hist-col">
-    <div class="hist-bar" style="height:${Math.max(3, (bucket.count / max) * 100)}%"><span>${bucket.count}</span></div>
-    <div class="hist-label">${esc(bucket.label)}</div>
-  </div>`).join("")}</div>`;
+  const total = buckets.reduce((sum, bucket) => sum + (bucket.count || 0), 0);
+  container.innerHTML = `<div class="hist">${buckets.map((bucket) => {
+    const share = total ? Math.round((bucket.count / total) * 100) : 0;
+    return `<div class="hist-col" data-tip="Confidence ${esc(bucket.label)}" data-tip-sub="${esc(`${fmtInt(bucket.count)} messages · ${share}% of replies`)}">
+      <div class="hist-bar" style="height:${Math.max(3, (bucket.count / max) * 100)}%"><span>${bucket.count}</span></div>
+      <div class="hist-label">${esc(bucket.label)}</div>
+    </div>`;
+  }).join("")}</div>`;
 }
 
 function renderGauge(container, value, { label = "", note = "" } = {}) {
   const pct = clamp(Number(value) || 0, 0, 100);
   const length = Math.PI * 52;
   const dash = (pct / 100) * length;
-  container.innerHTML = `<div class="gauge-wrap">
+  container.innerHTML = `<div class="gauge-wrap" data-tip="${esc(label || "Customer satisfaction")}" data-tip-sub="${esc(`${fmtPct(pct)} positive${note ? ` · ${note}` : ""}`)}">
     <svg width="140" height="80" viewBox="0 0 140 80" role="img" aria-label="${esc(label)} ${fmtPct(pct)}">
       <path d="M18 70 A52 52 0 0 1 122 70" fill="none" stroke="var(--surface-3)" stroke-width="11" stroke-linecap="round"/>
       <path d="M18 70 A52 52 0 0 1 122 70" fill="none" stroke="var(--green)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${dash} ${length}"/>
@@ -1488,6 +1607,27 @@ function bindEvents() {
     if (goto) go(goto.dataset.goto);
   });
 
+  document.addEventListener("pointerover", (event) => {
+    const node = event.target.closest("[data-tip]");
+    if (node) {
+      showTip(node.dataset.tip, node.dataset.tipSub || "", event.clientX, event.clientY);
+    }
+  });
+  document.addEventListener("pointermove", (event) => {
+    const tip = document.getElementById("chart-tip");
+    if (tip && !tip.hidden) {
+      const node = event.target.closest("[data-tip]");
+      if (node) placeTip(tip, event.clientX, event.clientY);
+    }
+  });
+  document.addEventListener("pointerout", (event) => {
+    const node = event.target.closest("[data-tip]");
+    if (!node) return;
+    if (event.relatedTarget && node.contains(event.relatedTarget)) return;
+    hideTip();
+  });
+  document.addEventListener("scroll", hideTip, true);
+
   $("#theme-toggle").addEventListener("click", () => {
     applyTheme(state.theme === "dark" ? "light" : "dark");
   });
@@ -1628,10 +1768,11 @@ async function init() {
   const page = location.hash.replace("#", "") || "overview";
   go(page, { push: false });
   await loadHealth();
-  if (!sessionStorage.getItem("nova-session")) {
+  const hasStoredSession = Boolean(sessionStorage.getItem("nova-session"));
+  if (!hasStoredSession) {
     sessionStorage.setItem("nova-session", state.sessionId);
   }
-  await restoreSession();
+  await restoreSession(hasStoredSession);
   ensureChat();
 }
 
